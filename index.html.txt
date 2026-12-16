@@ -1,0 +1,3709 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>15 DAYS SURVIVAL – CADDIE LIFE SIMULATOR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Prompt', sans-serif;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b1610;
+      color: #f8fafc;
+      user-select: none;
+    }
+    .safe-top { padding-top: max(10px, var(--sat)); }
+    .safe-bottom { padding-bottom: max(10px, var(--sab)); }
+    .glass-panel {
+      background: rgba(12, 24, 18, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      color: #0f172a;
+    }
+    .btn-game {
+      transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-game:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .btn-game:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+    .pulse-glow { animation: pulseGlow 1.8s infinite; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-slow { animation: floatSlow 2.6s ease-in-out infinite; }
+  </style>
+</head>
+<body class="w-full h-full flex flex-col justify-between bg-slate-950">
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app" class="relative w-full h-full max-w-2xl mx-auto flex flex-col overflow-hidden bg-gradient-to-b from-emerald-950 via-slate-950 to-slate-950 shadow-2xl border-x border-emerald-900/40">
+
+    <!-- ==================== 1. START / RECRUITMENT SCREEN ==================== -->
+    <section id="screen-start" class="w-full h-full flex flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto no-scrollbar">
+      <div class="text-center mt-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold tracking-wider mb-2">
+          <span>⛳ ROYAL EMERALD VALLEY GOLF CLUB</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-lime-200 to-amber-300 leading-tight">
+          15 DAYS SURVIVAL
+        </h1>
+        <p class="text-sm sm:text-base font-bold text-emerald-200 tracking-widest mt-0.5">
+          CADDIE LIFE SIMULATOR
+        </p>
+      </div>
+
+      <!-- Mini Preview Stage -->
+      <div class="my-3 rounded-2xl overflow-hidden border border-emerald-500/30 bg-emerald-950/60 p-3 shadow-xl">
+        <div class="flex items-center justify-between text-xs text-emerald-300 mb-2">
+          <span>🏆 รางวัลแชมป์รายได้สูงสุด 15 วัน</span>
+          <span class="font-bold text-amber-300 text-sm">30,000 บาท</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs text-slate-200">
+          <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-emerald-400 font-semibold">📋 ระบบจริงครบวงจร</div>
+            <div class="text-slate-400 text-[11px] mt-0.5">ฝึกอบรม 9 ด่าน • คิว 500 เบอร์ • ก๊วนกอล์ฟ 18 หลุม</div>
+          </div>
+          <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+            <div class="text-amber-400 font-semibold">🎒 เอาชีวิตรอด 15 วัน</div>
+            <div class="text-slate-400 text-[11px] mt-0.5">ทุน 300 บ. + คูปอง 350 บ. • ดูแลร่างกาย & นายประจำ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules Summary Card -->
+      <div class="glass-panel rounded-2xl p-3.5 text-xs space-y-1.5 text-slate-300">
+        <div class="font-bold text-emerald-300 text-sm mb-1">📜 กติกาการแข่งขันสนามกอล์ฟ</div>
+        <p>• เริ่มต้นจากการสมัครเป็น <span class="text-white font-semibold">แคดดี้ฝึกหัด</span> ผ่านการฝึกภาคสนามและสอบปฏิบัติก่อนเลือกเบอร์ประจำตัว (001–500)</p>
+        <p>• เวลาทำงาน <span class="text-amber-300 font-semibold">05:30–15:30 น.</span> ไม่มีเงินเดือนประจำ รายได้มาจากทิป (ขั้นต่ำ 300 บ. เมื่อให้ทิป)</p>
+        <p>• สิทธิ์ <span class="text-sky-300 font-semibold">Pass คิวสูงสุด 5 ครั้ง</span> และ <span class="text-rose-300 font-semibold">ลางานสูงสุด 3 วัน</span> ตลอด 15 วัน</p>
+        <p>• บังคับสวม <span class="text-emerald-300 font-semibold">ยูนิฟอร์มมาตรฐานสนาม</span> (หมวกปีกกว้าง, เสื้อแขนยาวเข้ารูป, กางเกงขายาว, รองเท้าผ้าใบขาว)</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="space-y-2.5 mt-4">
+        <button onclick="openCreatorScreen()" class="btn-game w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-500 text-slate-950 font-extrabold text-base shadow-lg shadow-emerald-500/30 pulse-glow">
+          📝 สมัครงานแคดดี้ใหม่ (เริ่มเกม)
+        </button>
+        <button id="btn-continue-save" onclick="loadSavedGame()" class="btn-game w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-bold text-sm hidden">
+          💾 เล่นต่อจากเซฟล่าสุด (<span id="save-preview-info"></span>)
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CHARACTER CREATION SCREEN ==================== -->
+    <section id="screen-creator" class="w-full h-full hidden flex-col justify-between p-4 safe-top safe-bottom overflow-y-auto no-scrollbar">
+      <div class="flex items-center justify-between">
+        <button onclick="showScreen('screen-start')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">← กลับ</button>
+        <h2 class="text-base font-bold text-emerald-300">ใบสมัครงาน & สร้างตัวละคร</h2>
+        <span class="text-xs text-slate-400">อายุ 18+ ปี</span>
+      </div>
+
+      <!-- Live Character Uniform Preview Canvas -->
+      <div class="my-2 flex flex-col items-center">
+        <div class="relative w-full h-48 rounded-2xl overflow-hidden border border-emerald-500/30 bg-gradient-to-b from-sky-800/40 to-emerald-900/50">
+          <canvas id="creator-canvas" class="w-full h-full block"></canvas>
+          <div class="absolute bottom-2 left-2 right-2 flex justify-between items-center bg-slate-950/75 px-3 py-1 rounded-xl text-[11px] text-emerald-200">
+            <span>👕 ชุดยูนิฟอร์มมาตรฐานสนาม (บังคับ)</span>
+            <span class="text-amber-300 font-semibold">พร้อมฝึกอบรม</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Inputs -->
+      <div class="glass-panel rounded-2xl p-3.5 space-y-3 text-xs">
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label class="block text-slate-400 mb-1">ชื่อเล่น / ชื่อแคดดี้</label>
+            <input id="inp-name" type="text" maxlength="16" value="ต้นกล้า" placeholder="ใส่ชื่อของคุณ"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">อายุ (18+ ปี)</label>
+            <input id="inp-age" type="number" min="18" max="60" value="22"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold focus:outline-none focus:border-emerald-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1">เพศ</label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="setCreatorOpt('gender','male')" id="opt-gender-male" class="py-2 rounded-xl font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-200">ชาย</button>
+              <button type="button" onclick="setCreatorOpt('gender','female')" id="opt-gender-female" class="py-2 rounded-xl font-bold border border-slate-700 bg-slate-900 text-slate-400">หญิง</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">รูปร่าง</label>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" onclick="setCreatorOpt('build','slim')" id="opt-build-slim" class="py-2 rounded-xl font-semibold border border-slate-700 bg-slate-900 text-slate-400">เพรียว</button>
+              <button type="button" onclick="setCreatorOpt('build','fit')" id="opt-build-fit" class="py-2 rounded-xl font-semibold border border-emerald-400 bg-emerald-500/20 text-emerald-200">สมส่วน</button>
+              <button type="button" onclick="setCreatorOpt('build','strong')" id="opt-build-strong" class="py-2 rounded-xl font-semibold border border-slate-700 bg-slate-900 text-slate-400">แข็งแรง</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Face & Hairstyle -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1">โครงหน้า & แววตา</label>
+            <select id="inp-face" onchange="updateCreatorPreview()" class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+              <option value="0">1. ยิ้มแย้มเป็นมิตร</option>
+              <option value="1">2. มุ่งมั่นจริงจัง</option>
+              <option value="2">3. สุขุมใจเย็น</option>
+              <option value="3">4. ร่าเริงกระตือรือร้น</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">ทรงผม (ใต้หมวกปีกกว้าง)</label>
+            <select id="inp-hair" onchange="updateCreatorPreview()" class="w-full px-2.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white">
+              <option value="0">รองทรงสั้นเรียบร้อย</option>
+              <option value="1">ผมประบ่ามัดรวบ</option>
+              <option value="2">หางม้ายาวทะมัดทะแมง</option>
+              <option value="3">ผมสั้นซอยทันสมัย</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Skin Tone & Hair Color -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1">โทนสีผิว</label>
+            <div class="flex gap-2" id="skin-swatches"></div>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">สีผม</label>
+            <div class="flex gap-2" id="hair-swatches"></div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="submitApplication()" class="btn-game w-full py-3.5 mt-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg">
+        ✅ ยื่นใบสมัคร & เข้าสู่ศูนย์ฝึกอบรมแคดดี้
+      </button>
+    </section>
+
+    <!-- ==================== 3. FULL-SCREEN 2.5D STAGE (TRAINING & GOLF FLIGHT) ==================== -->
+    <section id="screen-stage" class="relative w-full h-full hidden flex-col justify-between overflow-hidden">
+      <!-- FULL-SCREEN 2.5D CANVAS -->
+      <canvas id="game-canvas" class="absolute inset-0 w-full h-full block z-0"></canvas>
+
+      <!-- TOP FLOATING HUD OVERLAY -->
+      <div class="relative z-10 p-3 safe-top flex flex-col gap-1.5 pointer-events-none">
+        <div class="flex items-center justify-between gap-2 pointer-events-auto">
+          <div class="glass-panel px-3 py-1.5 rounded-2xl flex items-center gap-2 text-xs">
+            <span id="stage-badge" class="px-2 py-0.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold">ฝึกอบรม</span>
+            <span id="stage-title" class="font-bold text-white truncate max-w-[160px] sm:max-w-[240px]">ด่านที่ 1/9</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="openAudioSettingsModal()" id="btn-sound" class="glass-panel px-2.5 py-1.5 rounded-xl text-xs font-bold text-emerald-300" title="ตั้งค่าเสียง & เสียงพากย์">🔊 ตั้งค่าเสียง</button>
+            <button onclick="toggleAnimSpeed()" id="btn-speed" class="glass-panel px-2.5 py-1.5 rounded-xl text-xs font-bold text-amber-300">1x</button>
+            <button onclick="skipCurrentAnimation()" id="btn-skip-anim" class="glass-panel px-2.5 py-1.5 rounded-xl text-xs font-bold text-sky-300">ข้าม ⏭</button>
+            <button onclick="openModal('modal-inventory')" id="btn-stage-bag" class="glass-panel px-2.5 py-1.5 rounded-xl text-xs font-bold text-lime-300 hidden">🎒 กระเป๋า</button>
+          </div>
+        </div>
+
+        <!-- Stage Sub-info bar (Hole details / Weather / Body mini-gauges) -->
+        <div id="stage-subbar" class="glass-panel px-3 py-1.5 rounded-2xl flex items-center justify-between text-[11px] text-slate-200 pointer-events-auto">
+          <div id="stage-weather-info">☀️ แดดอ่อน • ลม 5 กม./ชม.</div>
+          <div id="stage-mini-stats" class="flex items-center gap-2 font-semibold">
+            <span class="text-emerald-300">⚡<span id="st-energy">100</span>%</span>
+            <span class="text-sky-300">💧<span id="st-thirst">100</span>%</span>
+            <span class="text-amber-300">🍚<span id="st-hunger">100</span>%</span>
+            <span class="text-rose-300">🌡️<span id="st-heat">20</span>%</span>
+          </div>
+        </div>
+
+        <!-- Group Flight Golfer Pills (shown during 18-hole round) -->
+        <div id="flight-roster-bar" class="hidden flex gap-1.5 overflow-x-auto no-scrollbar pointer-events-auto"></div>
+      </div>
+
+      <!-- BOTTOM TRANSLUCENT OVERLAY DIALOGUE & ACTION CARD -->
+      <div class="relative z-10 p-3 safe-bottom flex flex-col gap-2">
+        <!-- Speaker & Dialogue Box -->
+        <div id="dialogue-overlay" class="glass-panel rounded-2xl p-3.5 shadow-2xl border-emerald-400/40 transition-all">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-2">
+              <span id="dlg-avatar" class="text-lg">🧢</span>
+              <span id="dlg-speaker" class="font-bold text-emerald-300 text-xs sm:text-sm">หัวหน้าแคดดี้สมชาย</span>
+              <span id="dlg-tag" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">ครูฝึกสนาม</span>
+              <span id="dlg-voice-wave" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold animate-pulse">🎙️ กำลังพูด...</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="replayCurrentDialogueVoice()" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] text-sky-300 font-bold" title="ฟังเสียงพูดซ้ำ">🔈 ฟังซ้ำ</button>
+              <span id="dlg-mood" class="text-xs font-semibold text-amber-300">😊 อารมณ์ดี</span>
+            </div>
+          </div>
+          <p id="dlg-text" class="text-xs sm:text-sm text-slate-100 leading-relaxed min-h-[38px]">
+            ยินดีต้อนรับสู่สนาม Royal Emerald Valley! ก่อนจะได้เบอร์ประจำตัว ทุกคนต้องผ่านการฝึกทั้ง 9 ขั้นตอนเสียก่อน
+          </p>
+          <!-- Action Choices Container -->
+          <div id="dlg-choices" class="mt-2.5 grid grid-cols-1 gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CADDIE NUMBER SELECTOR (001 - 500) ==================== -->
+    <section id="screen-number-select" class="w-full h-full hidden flex-col justify-between p-4 safe-top safe-bottom overflow-hidden">
+      <div>
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold">🎓 สอบผ่านหลักสูตรแคดดี้มือใหม่!</span>
+          <span class="text-xs text-emerald-300 font-semibold">ว่าง <span id="open-num-count">435</span> / 500 เบอร์</span>
+        </div>
+        <h2 class="text-xl font-extrabold text-white mt-2">เลือกเบอร์แคดดี้ประจำตัว (001–500)</h2>
+        <p class="text-xs text-slate-400 mt-0.5">เบอร์นี้จะใช้รันคิวงานตลอด 15 วัน (สีเขียว = ว่างเลือกได้, สีเทา = NPC ใช้งานอยู่)</p>
+
+        <!-- Filter & Quick Jump -->
+        <div class="flex gap-2 mt-2.5">
+          <input id="num-search" type="number" min="1" max="500" placeholder="ค้นหาเลข 1-500..." oninput="renderNumberGrid()"
+            class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-400" />
+          <button onclick="pickRandomOpenNumber()" class="btn-game px-3 py-2 rounded-xl bg-slate-800 border border-emerald-500/40 text-emerald-300 text-xs font-bold">🎲 สุ่มเลขว่าง</button>
+        </div>
+      </div>
+
+      <!-- 500 Numbers Grid -->
+      <div id="number-grid" class="my-3 flex-1 overflow-y-auto grid grid-cols-5 sm:grid-cols-8 gap-1.5 p-2 rounded-2xl bg-slate-900/90 border border-slate-800"></div>
+
+      <!-- Selected Confirmation -->
+      <div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-slate-400">เบอร์แคดดี้ที่คุณเลือก</div>
+          <div id="selected-num-display" class="text-2xl font-extrabold text-emerald-400">ยังไม่เลือก</div>
+        </div>
+        <button id="btn-confirm-number" onclick="confirmCaddieNumber()" disabled class="btn-game px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-400 text-slate-950 font-extrabold text-sm">
+          ยืนยันเบอร์ & เริ่มวันที่ 1 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MAIN CLUBHOUSE / CADDIE HUB SCREEN ==================== -->
+    <section id="screen-hub" class="w-full h-full hidden flex-col justify-between overflow-hidden">
+      <!-- TOP STATUS HEADER -->
+      <header class="glass-panel px-3.5 py-2.5 safe-top border-b border-emerald-900/50 z-10">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="px-2.5 py-1 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">
+              วันที่ <span id="hud-day">1</span>/15
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                <span id="hud-name">ต้นกล้า</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 text-[10px]">#<span id="hud-number">035</span></span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px]">Lv.<span id="hud-level">0</span></span>
+              </div>
+              <div class="text-[11px] text-slate-400 flex items-center gap-2">
+                <span>🕒 <strong id="hud-time" class="text-amber-300">05:30</strong> น.</span>
+                <span id="hud-weather">☀️ แดดอ่อน</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-right">
+            <div class="text-sm font-extrabold text-emerald-400">฿<span id="hud-wallet">300</span></div>
+            <div class="text-[10px] text-slate-400">อันดับ #<span id="hud-rank">-</span> • ทิปสะสม ฿<span id="hud-total-tips">0</span></div>
+          </div>
+        </div>
+
+        <!-- EXP Progress Bar -->
+        <div class="mt-2">
+          <div class="flex justify-between text-[10px] text-slate-400 mb-0.5">
+            <span>EXP แคดดี้ (<span id="hud-rank-title">แคดดี้มือใหม่</span>)</span>
+            <span><span id="hud-exp">0</span> / <span id="hud-exp-next">120</span></span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="hud-exp-bar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-300 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Survival Mini Bars -->
+        <div class="grid grid-cols-5 gap-1.5 mt-2 text-[10px]">
+          <div class="bg-slate-900/90 px-2 py-1 rounded-lg border border-slate-800">
+            <div class="flex justify-between"><span>❤️สุขภาพ</span><span id="bar-txt-health" class="font-bold text-rose-400">100</span></div>
+            <div class="w-full h-1 bg-slate-800 rounded mt-0.5"><div id="bar-health" class="h-full bg-rose-500 rounded" style="width:100%"></div></div>
+          </div>
+          <div class="bg-slate-900/90 px-2 py-1 rounded-lg border border-slate-800">
+            <div class="flex justify-between"><span>⚡แรง</span><span id="bar-txt-energy" class="font-bold text-emerald-400">100</span></div>
+            <div class="w-full h-1 bg-slate-800 rounded mt-0.5"><div id="bar-energy" class="h-full bg-emerald-500 rounded" style="width:100%"></div></div>
+          </div>
+          <div class="bg-slate-900/90 px-2 py-1 rounded-lg border border-slate-800">
+            <div class="flex justify-between"><span>🍚อิ่ม</span><span id="bar-txt-hunger" class="font-bold text-amber-400">85</span></div>
+            <div class="w-full h-1 bg-slate-800 rounded mt-0.5"><div id="bar-hunger" class="h-full bg-amber-500 rounded" style="width:85%"></div></div>
+          </div>
+          <div class="bg-slate-900/90 px-2 py-1 rounded-lg border border-slate-800">
+            <div class="flex justify-between"><span>💧น้ำ</span><span id="bar-txt-thirst" class="font-bold text-sky-400">85</span></div>
+            <div class="w-full h-1 bg-slate-800 rounded mt-0.5"><div id="bar-thirst" class="h-full bg-sky-500 rounded" style="width:85%"></div></div>
+          </div>
+          <div class="bg-slate-900/90 px-2 py-1 rounded-lg border border-slate-800">
+            <div class="flex justify-between"><span>🌡️ร้อน</span><span id="bar-txt-heat" class="font-bold text-orange-400">20</span></div>
+            <div class="w-full h-1 bg-slate-800 rounded mt-0.5"><div id="bar-heat" class="h-full bg-orange-500 rounded" style="width:20%"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- HUB DYNAMIC CONTENT AREA -->
+      <main id="hub-content" class="flex-1 overflow-y-auto p-3.5 space-y-3 no-scrollbar">
+
+        <!-- TAB 1: QUEUE & COURSE OPERATIONS -->
+        <div id="tab-queue" class="space-y-3">
+          <!-- Welcome Coupon Banner (if active) -->
+          <div id="coupon-banner" class="rounded-2xl p-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-400/50 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-amber-300">🎟️ คูปองต้อนรับแคดดี้ใหม่ 350 บาท!</div>
+              <div class="text-[11px] text-amber-100">หมดอายุใน <span id="coupon-days-left" class="font-bold underline">3</span> วัน (แลกแล้วเงินอยู่ถาวร)</div>
+            </div>
+            <button onclick="redeemWelcomeCoupon()" class="btn-game px-3 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">
+              แลกเข้ากระเป๋า
+            </button>
+          </div>
+
+          <!-- Direct Booking Alert Card (if any) -->
+          <div id="direct-booking-card" class="hidden rounded-2xl p-3 bg-gradient-to-r from-sky-500/25 to-indigo-500/25 border border-sky-400/50">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-extrabold text-sky-300">📲 นายประจำจองตัวตรง! (ข้ามคิวได้)</div>
+                <div id="direct-booking-desc" class="text-[11px] text-slate-200 mt-0.5"></div>
+              </div>
+              <button onclick="acceptDirectBooking()" class="btn-game px-3 py-2 rounded-xl bg-sky-400 text-slate-950 font-extrabold text-xs">
+                รับงานจองตรง
+              </button>
+            </div>
+          </div>
+
+          <!-- Automatic Queue Live Board -->
+          <div class="glass-panel rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-emerald-300">📢 กระดานคิวอัตโนมัติ (05:30–15:30)</h3>
+                <p class="text-[11px] text-slate-400">คิววันนี้เริ่มที่เบอร์ <span id="q-start-num" class="text-white font-bold">470</span> • ลูกค้าวันนี้ <span id="q-daily-demand" class="text-amber-300 font-bold">ปานกลาง</span></p>
+              </div>
+              <span id="q-status-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                กำลังต่อคิว
+              </span>
+            </div>
+
+            <!-- Big Queue Numbers -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400">กำลังเรียกเบอร์</div>
+                <div id="q-current-num" class="text-2xl font-extrabold text-amber-300 mt-0.5">470</div>
+              </div>
+              <div class="bg-slate-900/90 p-2.5 rounded-xl border border-emerald-500/30">
+                <div class="text-[10px] text-slate-400">คิวก่อนถึงคุณ</div>
+                <div id="q-ahead-count" class="text-2xl font-extrabold text-emerald-400 mt-0.5">65</div>
+              </div>
+              <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400">รอโดยประมาณ</div>
+                <div id="q-est-wait" class="text-lg font-extrabold text-sky-300 mt-1">~45 นาที</div>
+              </div>
+            </div>
+
+            <!-- Live Queue Feed Ticker -->
+            <div id="q-live-ticker" class="bg-slate-950/80 px-3 py-2 rounded-xl border border-slate-800 text-[11px] text-slate-300 truncate">
+              ⏳ ระบบคิวกำลังรันอัตโนมัติ...
+            </div>
+
+            <!-- Queue Controls -->
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-fast-queue" onclick="fastForwardQueue()" class="btn-game py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-extrabold text-xs">
+                ⏩ เร่งเวลารอคิว
+              </button>
+              <button id="btn-rejoin-queue" onclick="rejoinQueue()" class="btn-game hidden py-2.5 px-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">
+                🔄 เข้าคิวรับงานรอบถัดไป
+              </button>
+              <button onclick="openModal('modal-queue-history')" class="btn-game py-2.5 px-3 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 font-bold text-xs">
+                📜 ประวัติคิว & Pass
+              </button>
+            </div>
+
+            <!-- Pass & Day Leave Quotas -->
+            <div class="pt-2 border-t border-slate-800 grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-slate-900/70 p-2.5 rounded-xl flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] text-slate-400">สิทธิ์ Pass คิว</div>
+                  <div class="font-bold text-sky-300"><span id="quota-pass">5</span> / 5 ครั้ง</div>
+                </div>
+                <button id="btn-manual-pass" onclick="triggerManualPass()" class="btn-game px-2.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-bold">
+                  ขอ Pass
+                </button>
+              </div>
+              <div class="bg-slate-900/70 p-2.5 rounded-xl flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] text-slate-400">สิทธิ์ลางานเต็มวัน</div>
+                  <div class="font-bold text-rose-300"><span id="quota-leave">3</span> / 3 วัน</div>
+                </div>
+                <button id="btn-day-leave" onclick="takeDayLeave()" class="btn-game px-2.5 py-1.5 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-300 text-[11px] font-bold">
+                  ลางานวันนี้
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caddie Lounge & Facilities -->
+          <div class="glass-panel rounded-2xl p-3.5 space-y-2.5">
+            <h3 class="text-sm font-bold text-white">🏛️ สถานที่ภายในสนาม & กิจกรรม</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="openLoungeChat()" class="btn-game p-3 rounded-xl bg-slate-900 border border-emerald-500/30 text-left">
+                <div class="text-base">💬</div>
+                <div class="font-bold text-emerald-300 mt-0.5">ห้องพักแคดดี้</div>
+                <div class="text-[10px] text-slate-400">พูดคุยกับเพื่อนแคดดี้/ข่าวลือ</div>
+              </button>
+              <button onclick="restAtLounge()" class="btn-game p-3 rounded-xl bg-slate-900 border border-sky-500/30 text-left">
+                <div class="text-base">🛋️</div>
+                <div class="font-bold text-sky-300 mt-0.5">พักผ่อนในร่ม (+30น.)</div>
+                <div class="text-[10px] text-slate-400">ฟื้นพลังงาน & ลดความร้อน</div>
+              </button>
+              <button onclick="visitFirstAid()" class="btn-game p-3 rounded-xl bg-slate-900 border border-rose-500/30 text-left">
+                <div class="text-base">🏥</div>
+                <div class="font-bold text-rose-300 mt-0.5">ห้องพยาบาลสนาม</div>
+                <div class="text-[10px] text-slate-400">รักษาสุขภาพ (฿150)</div>
+              </button>
+          <div class="text-right flex items-center gap-2">
+            <button onclick="openAudioSettingsModal()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-emerald-500/30 text-emerald-300 text-xs font-bold" title="ตั้งค่าเสียง & เสียงพากย์">🔊</button>
+            <div>
+              <div class="text-sm font-extrabold text-emerald-400">฿<span id="hud-wallet">300</span></div>
+              <div class="text-[10px] text-slate-400">อันดับ #<span id="hud-rank">-</span> • ทิปสะสม ฿<span id="hud-total-tips">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: WELFARE SHOP & INVENTORY -->
+        <div id="tab-shop" class="hidden space-y-3">
+          <!-- Sub-switcher Shop vs Inventory -->
+          <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1 rounded-2xl border border-slate-800">
+            <button id="subtab-btn-shop" onclick="switchShopSubtab('shop')" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">🏪 ร้านค้าสวัสดิการ</button>
+            <button id="subtab-btn-inv" onclick="switchShopSubtab('inv')" class="py-2 rounded-xl text-xs font-extrabold text-slate-300">🎒 กระเป๋าสัมภาระ (<span id="inv-total-badge">0</span>)</button>
+          </div>
+
+          <!-- Shop Items List -->
+          <div id="shop-list" class="space-y-2"></div>
+
+          <!-- Inventory Items List -->
+          <div id="inventory-list" class="hidden space-y-2"></div>
+        </div>
+
+        <!-- TAB 3: SOCIAL, GOLFERS & NPC CADDIES -->
+        <div id="tab-social" class="hidden space-y-3">
+          <div class="glass-panel rounded-2xl p-3">
+            <h3 class="text-sm font-extrabold text-emerald-300">🤝 ความสัมพันธ์นักกอล์ฟ & นายประจำ</h3>
+            <p class="text-[11px] text-slate-400">ความสัมพันธ์แยกเป็นรายบุคคล ตัวละครจำเหตุการณ์ที่เคยเกิดขึ้นได้</p>
+            <div id="golfer-relations-list" class="mt-2.5 space-y-2"></div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-3">
+            <h3 class="text-sm font-extrabold text-amber-300">👥 แคดดี้ NPC ร่วมสนาม</h3>
+            <p class="text-[11px] text-slate-400">กดพูดคุยเพื่อสร้างมิตรภาพ สืบข่าว หรือเจรจาเรื่องคิวงาน</p>
+            <div id="npc-caddie-list" class="mt-2.5 space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: SMARTPHONE -->
+        <div id="tab-phone" class="hidden space-y-3">
+          <div class="rounded-3xl bg-slate-900 border-2 border-slate-700 p-3.5 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-extrabold text-white">CaddieOS SmartPhone</span>
+              </div>
+              <span class="text-[11px] text-slate-400">5G • แบต 94%</span>
+            </div>
+
+            <!-- Phone Quick Actions -->
+            <div class="grid grid-cols-3 gap-1.5 text-xs">
+              <button onclick="callRegularClient()" class="btn-game py-2.5 px-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold">
+                📞 โทรนายประจำ
+              </button>
+              <button onclick="checkCourseNotices()" class="btn-game py-2.5 px-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold">
+                📣 ประกาศสนาม
+              </button>
+              <button onclick="openAudioSettingsModal()" class="btn-game py-2.5 px-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold">
+                🎙️ ตั้งค่าเสียง
+              </button>
+            </div>
+
+            <!-- Message Threads -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-400">💬 กล่องข้อความ & การแจ้งเตือน</div>
+              <div id="phone-messages-list" class="space-y-2 max-h-[340px] overflow-y-auto no-scrollbar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: SKILLS & LEADERBOARD -->
+        <div id="tab-rank" class="hidden space-y-3">
+          <!-- Skills Card -->
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-extrabold text-emerald-300">📊 ทักษะแคดดี้ & เลเวล (Lv.0–100)</h3>
+              <span class="text-xs font-bold text-amber-300">Lv.<span id="skill-lv-display">0</span></span>
+            </div>
+            <div id="skills-grid" class="grid grid-cols-2 gap-2 text-xs"></div>
+          </div>
+
+          <!-- 15-Day Tournament Leaderboard -->
+          <div class="glass-panel rounded-2xl p-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-extrabold text-amber-300">🏆 อันดับรายได้สะสม (ชิง 30,000 บ.)</h3>
+              <span class="text-[11px] text-slate-400">อัปเดตเรียลไทม์</span>
+            </div>
+            <div id="leaderboard-list" class="space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- BOTTOM NAVIGATION BAR -->
+      <nav class="glass-panel px-2 py-1.5 safe-bottom border-t border-emerald-900/50 grid grid-cols-5 gap-1 text-[10px] font-bold z-10">
+        <button onclick="switchHubTab('queue')" id="nav-queue" class="py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 flex flex-col items-center">
+          <span class="text-base">⛳</span><span>คิว & สนาม</span>
+        </button>
+        <button onclick="switchHubTab('shop')" id="nav-shop" class="py-1.5 rounded-xl text-slate-400 flex flex-col items-center relative">
+          <span class="text-base">🎒</span><span>ร้าน & กระเป๋า</span>
+        </button>
+        <button onclick="switchHubTab('social')" id="nav-social" class="py-1.5 rounded-xl text-slate-400 flex flex-col items-center">
+          <span class="text-base">🤝</span><span>ลูกค้า & NPC</span>
+        </button>
+        <button onclick="switchHubTab('phone')" id="nav-phone" class="py-1.5 rounded-xl text-slate-400 flex flex-col items-center relative">
+          <span class="text-base">📱</span><span>โทรศัพท์</span>
+          <span id="phone-unread-dot" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-rose-500"></span>
+        </button>
+        <button onclick="switchHubTab('rank')" id="nav-rank" class="py-1.5 rounded-xl text-slate-400 flex flex-col items-center">
+          <span class="text-base">🏆</span><span>ทักษะ/อันดับ</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== 6. DAY 15 GRAND FINALE SCREEN ==================== -->
+    <section id="screen-finale" class="w-full h-full hidden flex-col justify-between p-4 safe-top safe-bottom overflow-y-auto no-scrollbar">
+      <div class="text-center mt-2">
+        <div class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 text-xs font-extrabold mb-2">
+          🏁 จบการแข่งขัน 15 DAYS SURVIVAL
+        </div>
+        <h2 id="finale-headline" class="text-2xl sm:text-3xl font-extrabold text-white">สรุปผลการแข่งขัน</h2>
+        <p id="finale-subtext" class="text-xs text-slate-300 mt-1"></p>
+      </div>
+
+      <div id="finale-prize-box" class="my-3 rounded-2xl p-4 bg-gradient-to-r from-amber-500/30 via-yellow-500/20 to-emerald-500/30 border border-amber-400 text-center">
+        <div class="text-xs text-amber-200 font-bold">เงินรางวัลผู้ชนะอันดับ 1</div>
+        <div id="finale-prize-amount" class="text-3xl font-extrabold text-amber-300 mt-1">฿30,000</div>
+      </div>
+
+      <div id="finale-stats-grid" class="glass-panel rounded-2xl p-3.5 grid grid-cols-2 gap-2.5 text-xs"></div>
+
+      <div class="glass-panel rounded-2xl p-3.5 mt-3">
+        <h3 class="text-xs font-extrabold text-amber-300 mb-2">🏆 ตารางสรุปอันดับสุดท้าย</h3>
+        <div id="finale-leaderboard" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <button onclick="resetAndRestart()" class="btn-game w-full py-3.5 mt-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-lime-400 text-slate-950 font-extrabold text-sm">
+        🔄 เริ่มต้นชีวิตแคดดี้รอบใหม่
+      </button>
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- TURN ALERT MODAL (AUTO QUEUE COUNTDOWN) -->
+    <div id="modal-turn-alert" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl bg-slate-900 border-2 border-emerald-400 p-5 text-center space-y-3 shadow-2xl">
+        <div class="text-3xl">📢</div>
+        <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider">ถึงคิวของคุณแล้ว!</div>
+        <h3 class="text-2xl font-extrabold text-white">เบอร์ <span id="alert-caddie-num" class="text-amber-300">035</span> รับกระเป๋า!</h3>
+        <p id="alert-flight-preview" class="text-xs text-slate-300 bg-slate-800/90 p-2.5 rounded-xl"></p>
+
+        <div class="py-1">
+          <div class="text-[11px] text-slate-400">กรุณากดรับงานภายใน</div>
+          <div id="alert-countdown" class="text-3xl font-extrabold text-rose-400">10</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">หากหมดเวลา ระบบจะบันทึกเป็น Pass อัตโนมัติ</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="declineTurnNow()" class="btn-game py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs border border-slate-700">
+            ขอ Pass คิว (<span id="alert-pass-left">5</span>)
+          </button>
+          <button onclick="acceptTurnNow()" class="btn-game py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-lime-400 text-slate-950 font-extrabold text-xs">
+            ✅ รับกระเป๋าออกรอบ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVENTORY QUICK MODAL (DURING STAGE) -->
+    <div id="modal-inventory" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-emerald-500/40 p-4 space-y-3 max-h-[80vh] flex flex-col">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-emerald-300">🎒 กระเป๋าสัมภาระระหว่างออกรอบ</h3>
+          <button onclick="closeModal('modal-inventory')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300">ปิด ✕</button>
+        </div>
+        <div id="modal-inv-items" class="flex-1 overflow-y-auto space-y-2 no-scrollbar"></div>
+      </div>
+    </div>
+
+    <!-- QUEUE & PASS HISTORY MODAL -->
+    <div id="modal-queue-history" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-700 p-4 space-y-3 max-h-[80vh] flex flex-col">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-sky-300">📜 ประวัติการรับคิว & การ Pass</h3>
+          <button onclick="closeModal('modal-queue-history')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300">ปิด ✕</button>
+        </div>
+        <div id="queue-history-list" class="flex-1 overflow-y-auto space-y-1.5 text-xs no-scrollbar"></div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE DIALOGUE MODAL (LOUNGE / PHONE / NPC CHAT) -->
+    <div id="modal-npc-chat" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-emerald-500/40 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span id="chat-modal-avatar" class="text-2xl">🏌️</span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span id="chat-modal-name" class="text-sm font-extrabold text-white">ชื่อตัวละคร</span>
+                <span id="chat-modal-wave" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold animate-pulse">🎙️ พูด</span>
+              </div>
+              <div id="chat-modal-meta" class="text-[11px] text-emerald-300">บุคลิก • ความสนิท</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="replayModalChatVoice()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-sky-300 font-bold">🔈 ฟังซ้ำ</button>
+            <button onclick="VoiceManager.stopAll(); closeModal('modal-npc-chat')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300">ปิด ✕</button>
+          </div>
+        </div>
+        <div id="chat-modal-memory" class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1.5 rounded-xl"></div>
+        <p id="chat-modal-body" class="text-xs sm:text-sm text-slate-100 bg-slate-800/80 p-3 rounded-2xl leading-relaxed"></p>
+        <div id="chat-modal-options" class="space-y-1.5"></div>
+      </div>
+    </div>
+
+    <!-- COMPREHENSIVE AUDIO & VOICE ACTING SETTINGS MODAL -->
+    <div id="modal-audio-settings" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-emerald-500/40 p-4 space-y-3.5 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🎙️</span>
+            <h3 class="text-base font-extrabold text-emerald-300">ตั้งค่าระบบเสียง & เสียงพากย์ตัวละคร</h3>
+          </div>
+          <button onclick="closeModal('modal-audio-settings')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-300">ปิด ✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <!-- Master Mute & Voice Toggle & Subtitles Toggle -->
+          <div class="grid grid-cols-3 gap-2">
+            <button id="set-btn-master-mute" onclick="toggleAudioFlag('masterMuted')" class="btn-game p-2.5 rounded-xl border font-bold text-center">
+              🔊 เสียงทั้งหมด: เปิด
+            </button>
+            <button id="set-btn-voice-on" onclick="toggleAudioFlag('voiceEnabled')" class="btn-game p-2.5 rounded-xl border font-bold text-center">
+              🗣️ เสียงพูด: เปิด
+            </button>
+            <button id="set-btn-subtitles" onclick="toggleAudioFlag('subtitlesEnabled')" class="btn-game p-2.5 rounded-xl border font-bold text-center">
+              💬 คำบรรยายไทย: เปิด
+            </button>
+          </div>
+
+          <!-- Voice Volume Slider -->
+          <div class="bg-slate-800/80 p-3 rounded-2xl space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-emerald-300">🎙️ ระดับเสียงพูดตัวละคร (Voice Acting)</span>
+              <span id="set-val-voice" class="text-white">90%</span>
+            </div>
+            <input id="set-slider-voice" type="range" min="0" max="100" value="90" oninput="updateAudioSlider('voiceVolume', this.value)"
+              class="w-full accent-emerald-400 cursor-pointer" />
+          </div>
+
+          <!-- SFX Volume Slider -->
+          <div class="bg-slate-800/80 p-3 rounded-2xl space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-amber-300">⛳ ระดับเสียงเอฟเฟกต์สนาม (SFX)</span>
+              <span id="set-val-sfx" class="text-white">80%</span>
+            </div>
+            <input id="set-slider-sfx" type="range" min="0" max="100" value="80" oninput="updateAudioSlider('sfxVolume', this.value)"
+              class="w-full accent-amber-400 cursor-pointer" />
+          </div>
+
+          <!-- BGM / Ambience Volume Slider -->
+          <div class="bg-slate-800/80 p-3 rounded-2xl space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-sky-300">🎵 ระดับเสียงดนตรีบรรยากาศ (BGM)</span>
+              <span id="set-val-bgm" class="text-white">45%</span>
+            </div>
+            <input id="set-slider-bgm" type="range" min="0" max="100" value="45" oninput="updateAudioSlider('bgmVolume', this.value)"
+              class="w-full accent-sky-400 cursor-pointer" />
+          </div>
+
+          <!-- Live Character Voice Audition / Test Panel -->
+          <div class="bg-slate-950/90 border border-slate-800 p-3 rounded-2xl space-y-2">
+            <div class="text-[11px] font-bold text-slate-300">🎧 ทดสอบเสียงตัวละครจริง (แยกเพศ บุคลิก และอารมณ์):</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="testCharacterVoice('player')" class="btn-game py-2 px-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-[11px]">
+                🧢 เสียงตัวละครผู้เล่น
+              </button>
+              <button onclick="testCharacterVoice('pro_arin')" class="btn-game py-2 px-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold text-[11px]">
+                🏌️‍♀️ โปรอาริน (หญิง/จริงจัง)
+              </button>
+              <button onclick="testCharacterVoice('thanakorn')" class="btn-game py-2 px-2.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold text-[11px]">
+                💼 คุณธนากร (ชาย/หงุดหงิด)
+              </button>
+              <button onclick="testCharacterVoice('nong_tee')" class="btn-game py-2 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold text-[11px]">
+                🧒 น้องที (เยาวชน/สุขุม)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION BANNER -->
+    <div id="toast-box" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-1.5 w-full max-w-sm px-4"></div>
+
+  </div>
+
+  <script>
+    /* ============================================================================
+       15 DAYS SURVIVAL – CADDIE LIFE SIMULATOR (COMPLETE ENGINE + THAI VOICE ACTING)
+       ============================================================================ */
+
+    // -------------------- AUDIO SETTINGS & HYBRID THAI VOICE ENGINE --------------------
+    const AUDIO_SETTINGS_KEY = 'caddie_audio_settings_v1';
+    const AudioConfig = {
+      masterMuted: false,
+      voiceEnabled: true,
+      subtitlesEnabled: true,
+      voiceVolume: 0.9,
+      sfxVolume: 0.8,
+      bgmVolume: 0.45,
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(AUDIO_SETTINGS_KEY) || 'null');
+          if (saved) Object.assign(this, saved);
+        } catch (e) {}
+      },
+      save() {
+        try {
+          localStorage.setItem(AUDIO_SETTINGS_KEY, JSON.stringify({
+            masterMuted: this.masterMuted,
+            voiceEnabled: this.voiceEnabled,
+            subtitlesEnabled: this.subtitlesEnabled,
+            voiceVolume: this.voiceVolume,
+            sfxVolume: this.sfxVolume,
+            bgmVolume: this.bgmVolume
+          }));
+        } catch (e) {}
+      }
+    };
+    AudioConfig.load();
+
+    // Distinct Voice Profiles for every character (No two characters share the exact same profile)
+    const VOICE_PROFILES = {
+      player_male:   { gender: 'male',   pitch: 1.04, rate: 1.03, formantF1: 420, formantF2: 1450, timbre: 'warm_male' },
+      player_female: { gender: 'female', pitch: 1.32, rate: 1.05, formantF1: 580, formantF2: 1850, timbre: 'bright_female' },
+      chief_somchai: { gender: 'male',   pitch: 0.84, rate: 0.96, formantF1: 360, formantF2: 1280, timbre: 'authoritative' },
+      queue_master:  { gender: 'female', pitch: 1.24, rate: 1.12, formantF1: 540, formantF2: 1780, timbre: 'announcer' },
+      g_tee:         { gender: 'male',   pitch: 1.18, rate: 0.97, formantF1: 480, formantF2: 1620, timbre: 'youth_calm' },
+      g_pro_arin:    { gender: 'female', pitch: 1.22, rate: 1.00, formantF1: 530, formantF2: 1750, timbre: 'focused_pro' },
+      g_pro_korn:    { gender: 'male',   pitch: 0.96, rate: 1.08, formantF1: 410, formantF2: 1420, timbre: 'jovial_pro' },
+      g_biz_thanakorn:{ gender: 'male',  pitch: 0.80, rate: 1.14, formantF1: 350, formantF2: 1240, timbre: 'gruff_exec' },
+      g_biz_nicha:   { gender: 'female', pitch: 1.34, rate: 1.02, formantF1: 590, formantF2: 1900, timbre: 'kind_lady' },
+      g_sen_wichai:  { gender: 'male',   pitch: 0.76, rate: 0.86, formantF1: 340, formantF2: 1200, timbre: 'elder_warm' },
+      g_sen_somsri:  { gender: 'female', pitch: 1.16, rate: 1.06, formantF1: 510, formantF2: 1680, timbre: 'chatty_aunt' },
+      g_cas_bom:     { gender: 'male',   pitch: 1.08, rate: 1.15, formantF1: 440, formantF2: 1520, timbre: 'energetic' },
+      g_cas_may:     { gender: 'female', pitch: 1.42, rate: 1.08, formantF1: 620, formantF2: 1980, timbre: 'bubbly' },
+      g_jun_pin:     { gender: 'female', pitch: 1.38, rate: 1.10, formantF1: 600, formantF2: 1920, timbre: 'determined_girl' },
+      c_fah:         { gender: 'female', pitch: 1.30, rate: 1.00, formantF1: 570, formantF2: 1840, timbre: 'gentle_sister' },
+      c_bank:        { gender: 'male',   pitch: 1.06, rate: 1.14, formantF1: 435, formantF2: 1500, timbre: 'competitive' },
+      c_noon:        { gender: 'female', pitch: 1.40, rate: 1.16, formantF1: 615, formantF2: 1960, timbre: 'gossipy' },
+      c_ek:          { gender: 'male',   pitch: 0.90, rate: 0.98, formantF1: 385, formantF2: 1360, timbre: 'diligent' },
+      c_joy:         { gender: 'female', pitch: 1.28, rate: 1.12, formantF1: 560, formantF2: 1820, timbre: 'sly' },
+      c_lek:         { gender: 'male',   pitch: 0.78, rate: 0.88, formantF1: 345, formantF2: 1220, timbre: 'stoic_veteran' },
+      c_tar:         { gender: 'male',   pitch: 0.94, rate: 1.18, formantF1: 395, formantF2: 1390, timbre: 'irritable' },
+      c_mook:        { gender: 'female', pitch: 1.36, rate: 1.06, formantF1: 595, formantF2: 1910, timbre: 'cheerful_friend' }
+    };
+
+    const EMOTION_MODIFIERS = {
+      cheerful: { pitchMult: 1.07, rateMult: 1.06, volMult: 1.0,  label: '😊 ร่าเริงเป็นมิตร' },
+      polite:   { pitchMult: 1.00, rateMult: 0.98, volMult: 0.95, label: '🙂 สุภาพจริงจัง' },
+      annoyed:  { pitchMult: 0.89, rateMult: 1.12, volMult: 1.05, label: '😠 หงุดหงิดไม่พอใจ' },
+      excited:  { pitchMult: 1.14, rateMult: 1.15, volMult: 1.08, label: '🤩 ตื่นเต้นประหลาดใจ' },
+      tired:    { pitchMult: 0.91, rateMult: 0.83, volMult: 0.72, label: '😮‍💨 เหนื่อยล้า' },
+      laughing: { pitchMult: 1.12, rateMult: 1.14, volMult: 1.04, label: '😄 หัวเราะแซวกัน' }
+    };
+
+    // Real-time Lip-Sync & Active Speaker State
+    const SpeechState = {
+      activeSpeakerId: null,
+      isSpeaking: false,
+      mouthOpen: 0,
+      currentEmotion: 'polite',
+      lastDialoguePayload: null,
+      lastModalPayload: null,
+      syllableTimer: null,
+      safetyTimer: null
+    };
+
+    const VoiceManager = {
+      voices: [],
+      synthInterval: null,
+      init() {
+        if ('speechSynthesis' in window) {
+          const loadVoices = () => {
+            this.voices = window.speechSynthesis.getVoices() || [];
+          };
+          loadVoices();
+          window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+      },
+      pickThaiVoice(gender) {
+        if (!this.voices || this.voices.length === 0) {
+          if ('speechSynthesis' in window) this.voices = window.speechSynthesis.getVoices() || [];
+        }
+        const thVoices = this.voices.filter(v => (v.lang || '').toLowerCase().includes('th'));
+        if (thVoices.length === 0) return null;
+        if (thVoices.length === 1) return thVoices[0];
+        // Prefer female vs male voice names if available
+        const femaleHints = ['female', 'premwadee', 'niwat', 'kanya', 'siri', 'woman', 'girl', 'หญิง'];
+        const maleHints = ['male', 'pattara', 'man', 'boy', 'ชาย'];
+        const hints = gender === 'female' ? femaleHints : maleHints;
+        const matched = thVoices.find(v => hints.some(h => (v.name || '').toLowerCase().includes(h)));
+        return matched || thVoices[gender === 'female' ? 0 : Math.min(1, thVoices.length - 1)];
+      },
+      stopAll() {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (this.synthInterval) {
+          clearInterval(this.synthInterval);
+          this.synthInterval = null;
+        }
+        if (SpeechState.syllableTimer) {
+          clearInterval(SpeechState.syllableTimer);
+          SpeechState.syllableTimer = null;
+        }
+        if (SpeechState.safetyTimer) {
+          clearTimeout(SpeechState.safetyTimer);
+          SpeechState.safetyTimer = null;
+        }
+        SpeechState.isSpeaking = false;
+        SpeechState.activeSpeakerId = null;
+        SpeechState.mouthOpen = 0;
+        this.updateWaveBadges(false);
+      },
+      updateWaveBadges(active) {
+        const w1 = document.getElementById('dlg-voice-wave');
+        const w2 = document.getElementById('chat-modal-wave');
+        if (w1) w1.classList.toggle('hidden', !active);
+        if (w2) w2.classList.toggle('hidden', !active);
+      },
+      // Speak a line with strict single-channel queue, lip-sync, and optional onEnd callback
+      speak({ speakerId, profileKey, text, emotion = 'polite', onEnd = null }) {
+        this.stopAll();
+        const cleanText = String(text || '').replace(/[^\u0E00-\u0E7Fa-zA-Z0-9\s.,!?%()]/g, ' ').trim();
+        if (!cleanText) {
+          if (onEnd) onEnd();
+          return;
+        }
+
+        const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.chief_somchai;
+        const emo = EMOTION_MODIFIERS[emotion] || EMOTION_MODIFIERS.polite;
+
+        SpeechState.activeSpeakerId = speakerId || profileKey;
+        SpeechState.currentEmotion = emotion;
+        SpeechState.isSpeaking = true;
+        this.updateWaveBadges(true);
+
+        // Start syllable-cadence mouth envelope animation synchronized to Thai text length
+        let charIdx = 0;
+        const msPerStep = Math.max(65, Math.round(95 / (profile.rate * emo.rateMult)));
+        SpeechState.syllableTimer = setInterval(() => {
+          if (!SpeechState.isSpeaking) return;
+          charIdx += 1;
+          const ch = cleanText[charIdx % cleanText.length] || ' ';
+          if (ch === ' ' || ch === '.' || ch === ',') {
+            SpeechState.mouthOpen = 0.12;
+          } else {
+            SpeechState.mouthOpen = 0.35 + Math.abs(Math.sin(charIdx * 1.45)) * 0.65;
+          }
+        }, msPerStep);
+
+        const effectiveVol = AudioConfig.masterMuted || !AudioConfig.voiceEnabled
+          ? 0
+          : Math.min(1, Math.max(0, AudioConfig.voiceVolume * emo.volMult));
+
+        let completed = false;
+        const finishLine = () => {
+          if (completed) return;
+          completed = true;
+          this.stopAll();
+          if (onEnd) onEnd();
+        };
+
+        // Estimated duration guard so game NEVER freezes if mobile TTS stalls
+        const estDurationMs = Math.min(7500, Math.max(1100, cleanText.length * 68));
+        SpeechState.safetyTimer = setTimeout(finishLine, estDurationMs + 600);
+
+        if (effectiveVol <= 0.01) {
+          // Muted or Voice Off: still run lip-sync briefly for visual feedback then finish cleanly
+          setTimeout(finishLine, Math.min(1600, estDurationMs * 0.45));
+          return;
+        }
+
+        // 1) Try native Thai Web Speech API first
+        let usedNativeTTS = false;
+        if ('speechSynthesis' in window) {
+          try {
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            const thVoice = this.pickThaiVoice(profile.gender);
+            if (thVoice) utter.voice = thVoice;
+            utter.lang = 'th-TH';
+            utter.pitch = Math.min(2.0, Math.max(0.5, profile.pitch * emo.pitchMult));
+            utter.rate = Math.min(1.6, Math.max(0.65, profile.rate * emo.rateMult));
+            utter.volume = effectiveVol;
+
+            utter.onend = () => finishLine();
+            utter.onerror = () => {
+              // Fallback to Web Audio Formant Vocalizer if native speech fails
+              this.playFormantSyllables(cleanText, profile, emo, effectiveVol, estDurationMs, finishLine);
+            };
+            window.speechSynthesis.speak(utter);
+            usedNativeTTS = true;
+          } catch (e) {
+            usedNativeTTS = false;
+          }
+        }
+
+        // 2) If browser lacks Thai TTS voice completely, play pleasant Web Audio vocal cadence alongside
+        if (!usedNativeTTS || !this.pickThaiVoice(profile.gender)) {
+          this.playFormantSyllables(cleanText, profile, emo, effectiveVol * 0.55, estDurationMs, finishLine);
+        }
+      },
+      // Expressive Web Audio API Formant Syllable Vocalizer (guarantees audible character voice on iOS/Android)
+      playFormantSyllables(text, profile, emo, volume, durationMs, onDone) {
+        if (this.synthInterval) clearInterval(this.synthInterval);
+        SoundFX.init();
+        if (!SoundFX.ctx) {
+          setTimeout(onDone, durationMs);
+          return;
+        }
+        const syllables = Math.min(18, Math.max(4, Math.ceil(text.length / 4)));
+        let count = 0;
+        const stepMs = Math.max(95, Math.floor(durationMs / syllables));
+
+        const emitSyllable = () => {
+          if (count >= syllables || !SpeechState.isSpeaking) {
+            clearInterval(this.synthInterval);
+            this.synthInterval = null;
+            onDone();
+            return;
+          }
+          try {
+            if (SoundFX.ctx.state === 'suspended') SoundFX.ctx.resume();
+            const now = SoundFX.ctx.currentTime;
+            const osc = SoundFX.ctx.createOscillator();
+            const filter = SoundFX.ctx.createBiquadFilter();
+            const gain = SoundFX.ctx.createGain();
+
+            // Thai tonal contour variation per syllable (mid, low, falling, high, rising)
+            const toneContours = [1.0, 0.88, 1.14, 0.94, 1.18];
+            const toneMult = toneContours[(count + text.charCodeAt(count % text.length)) % toneContours.length];
+            const baseFreq = (profile.gender === 'female' ? 225 : 128) * profile.pitch * emo.pitchMult * toneMult;
+
+            osc.type = profile.gender === 'female' ? 'triangle' : 'sawtooth';
+            osc.frequency.setValueAtTime(baseFreq, now);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq * (count % 2 === 0 ? 1.05 : 0.93), now + 0.08);
+
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(profile.formantF1 * emo.pitchMult, now);
+            filter.Q.setValueAtTime(3.2, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(volume * 0.22, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(SoundFX.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.095);
+          } catch (e) {}
+          count += 1;
+        };
+
+        emitSyllable();
+        this.synthInterval = setInterval(emitSyllable, stepMs);
+      }
+    };
+    VoiceManager.init();
+
+    // -------------------- SOUND SYNTHESIZER & AMBIENT BGM --------------------
+    const SoundFX = {
+      ctx: null,
+      bgmTimer: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+      },
+      startAmbientBGM() {
+        if (this.bgmTimer) return;
+        this.bgmTimer = setInterval(() => {
+          if (AudioConfig.masterMuted || AudioConfig.bgmVolume <= 0.02) return;
+          if (!state || state.phase === 'start') return;
+          try {
+            this.init();
+            if (!this.ctx || this.ctx.state === 'suspended') return;
+            const now = this.ctx.currentTime;
+            const notes = [261.63, 329.63, 392.0, 493.88, 523.25];
+            const freq = notes[Math.floor(Math.random() * notes.length)];
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            const vol = AudioConfig.bgmVolume * 0.035;
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + 0.35);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 1.85);
+          } catch (e) {}
+        }, 2600);
+      },
+      play(type) {
+        if (AudioConfig.masterMuted || AudioConfig.sfxVolume <= 0.01) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          const v = AudioConfig.sfxVolume;
+
+          if (type === 'swing') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+            gain.gain.setValueAtTime(0.18 * v, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now); osc.stop(now + 0.18);
+          } else if (type === 'cup') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.09);
+            gain.gain.setValueAtTime(0.18 * v, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now); osc.stop(now + 0.28);
+          } else if (type === 'coin') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(987.77, now);
+            osc.frequency.setValueAtTime(1318.5, now + 0.08);
+            gain.gain.setValueAtTime(0.15 * v, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now); osc.stop(now + 0.25);
+          } else if (type === 'alert') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.setValueAtTime(880, now + 0.12);
+            gain.gain.setValueAtTime(0.12 * v, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now); osc.stop(now + 0.3);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            gain.gain.setValueAtTime(0.08 * v, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now); osc.stop(now + 0.08);
+          }
+        } catch (e) {}
+      }
+    };
+
+    function getPlayerVoiceProfileKey() {
+      return (state && state.player && state.player.gender === 'female') ? 'player_female' : 'player_male';
+    }
+
+    function openAudioSettingsModal() {
+      refreshAudioSettingsUI();
+      openModal('modal-audio-settings');
+    }
+
+    function refreshAudioSettingsUI() {
+      const mBtn = document.getElementById('set-btn-master-mute');
+      const vBtn = document.getElementById('set-btn-voice-on');
+      const sBtn = document.getElementById('set-btn-subtitles');
+
+      mBtn.textContent = AudioConfig.masterMuted ? '🔇 เสียงทั้งหมด: ปิด' : '🔊 เสียงทั้งหมด: เปิด';
+      mBtn.className = AudioConfig.masterMuted
+        ? 'btn-game p-2.5 rounded-xl border border-rose-500/50 bg-rose-500/20 text-rose-200 font-bold text-center'
+        : 'btn-game p-2.5 rounded-xl border border-emerald-500/50 bg-emerald-500/20 text-emerald-200 font-bold text-center';
+
+      vBtn.textContent = AudioConfig.voiceEnabled ? '🗣️ เสียงพูด: เปิด' : '🤐 เสียงพูด: ปิด';
+      vBtn.className = AudioConfig.voiceEnabled
+        ? 'btn-game p-2.5 rounded-xl border border-emerald-500/50 bg-emerald-500/20 text-emerald-200 font-bold text-center'
+        : 'btn-game p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-400 font-bold text-center';
+
+      sBtn.textContent = AudioConfig.subtitlesEnabled ? '💬 คำบรรยายไทย: เปิด' : '🚫 คำบรรยาย: ซ่อน';
+      sBtn.className = AudioConfig.subtitlesEnabled
+        ? 'btn-game p-2.5 rounded-xl border border-sky-500/50 bg-sky-500/20 text-sky-200 font-bold text-center'
+        : 'btn-game p-2.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-400 font-bold text-center';
+
+      document.getElementById('set-slider-voice').value = Math.round(AudioConfig.voiceVolume * 100);
+      document.getElementById('set-val-voice').textContent = `${Math.round(AudioConfig.voiceVolume * 100)}%`;
+
+      document.getElementById('set-slider-sfx').value = Math.round(AudioConfig.sfxVolume * 100);
+      document.getElementById('set-val-sfx').textContent = `${Math.round(AudioConfig.sfxVolume * 100)}%`;
+
+      document.getElementById('set-slider-bgm').value = Math.round(AudioConfig.bgmVolume * 100);
+      document.getElementById('set-val-bgm').textContent = `${Math.round(AudioConfig.bgmVolume * 100)}%`;
+
+      const stageBtn = document.getElementById('btn-sound');
+      if (stageBtn) stageBtn.textContent = AudioConfig.masterMuted ? '🔇 ปิดเสียง' : '🔊 ตั้งค่าเสียง';
+    }
+
+    function toggleAudioFlag(flag) {
+      AudioConfig[flag] = !AudioConfig[flag];
+      if (AudioConfig.masterMuted || !AudioConfig.voiceEnabled) {
+        VoiceManager.stopAll();
+      }
+      AudioConfig.save();
+      refreshAudioSettingsUI();
+      applySubtitleVisibility();
+    }
+
+    function updateAudioSlider(key, valStr) {
+      AudioConfig[key] = Math.max(0, Math.min(1, parseInt(valStr, 10) / 100));
+      AudioConfig.save();
+      refreshAudioSettingsUI();
+    }
+
+    function applySubtitleVisibility() {
+      const dlgText = document.getElementById('dlg-text');
+      if (dlgText) {
+        dlgText.style.opacity = AudioConfig.subtitlesEnabled ? '1' : '0.15';
+      }
+    }
+
+    function testCharacterVoice(sampleKey) {
+      const samples = {
+        player: {
+          profileKey: getPlayerVoiceProfileKey(),
+          emotion: 'cheerful',
+          text: `สวัสดีครับ ยินดีให้บริการดูแลถุงกอล์ฟและอ่านไลน์พัตต์อย่างเต็มที่ครับ!`
+        },
+        pro_arin: {
+          profileKey: 'g_pro_arin',
+          emotion: 'polite',
+          text: `ช่วยเช็กความลาดเอียงหน้ากรีนกับทิศทางลมให้พี่หน่อยนะ แคดดี้`
+        },
+        thanakorn: {
+          profileKey: 'g_biz_thanakorn',
+          emotion: 'annoyed',
+          text: `ทำไมลูกถึงไหลออกขวาอีกล่ะเนี่ย รีบหยิบเหล็กเจ็ดมาให้ผมที!`
+        },
+        nong_tee: {
+          profileKey: 'g_tee',
+          emotion: 'polite',
+          text: `ขอบคุณครับพี่แคดดี้ หลุมนี้ผมขอลองตีวางตัวหน้ากรีนก่อนนะครับ`
+        }
+      };
+      const item = samples[sampleKey] || samples.player;
+      SoundFX.init();
+      VoiceManager.speak({
+        speakerId: sampleKey,
+        profileKey: item.profileKey,
+        text: item.text,
+        emotion: item.emotion
+      });
+      showToast(`🎙️ กำลังทดสอบเสียง: ${item.text}`);
+    }
+
+    function replayCurrentDialogueVoice() {
+      if (SpeechState.lastDialoguePayload) {
+        VoiceManager.speak(SpeechState.lastDialoguePayload);
+      }
+    }
+
+    function replayModalChatVoice() {
+      if (SpeechState.lastModalPayload) {
+        VoiceManager.speak(SpeechState.lastModalPayload);
+      }
+    }
+
+    function resetAndRestart() {
+      localStorage.removeItem(SAVE_KEY);
+      location.reload();
+    }
+
+    // -------------------- LEVEL 0–100 & ANTI-FARM EXP SYSTEM --------------------
+    function getExpRequiredForLevel(lv) {
+      if (lv >= 100) return 9999999;
+      // Gradual progressive curve: Lv.0->1 takes 120 EXP, scaling steadily up to Lv.100
+      return Math.floor(120 + Math.pow(lv, 1.68) * 38);
+    }
+
+    function getLevelTitle(lv) {
+      if (lv === 0) return 'แคดดี้มือใหม่ (Lv.0)';
+      if (lv < 10) return 'แคดดี้ฝึกประสบการณ์';
+      if (lv < 25) return 'แคดดี้ประจำสนาม';
+      if (lv < 45) return 'แคดดี้มืออาชีพ';
+      if (lv < 70) return 'แคดดี้ระดับท็อป';
+      if (lv < 90) return 'มาสเตอร์แคดดี้';
+      return 'ตำนานแคดดี้แห่งสนาม';
+    }
+
+    function grantExp(baseAmount, actionKey, skillKey = null) {
+      if (!state) return 0;
+      // Anti-farm diminishing return for repeating exact same action
+      if (state.antiFarm.lastActionKey === actionKey) {
+        state.antiFarm.repeatCount += 1;
+      } else {
+        state.antiFarm.lastActionKey = actionKey;
+        state.antiFarm.repeatCount = 0;
+      }
+      const mult = Math.max(0.25, 1 - state.antiFarm.repeatCount * 0.25);
+      const gained = Math.max(2, Math.round(baseAmount * mult));
+
+      state.player.exp += gained;
+      if (skillKey && state.skills[skillKey] !== undefined) {
+        state.skills[skillKey] = Math.min(100, state.skills[skillKey] + (mult >= 0.75 ? 1 : 0));
+      }
+
+      let leveledUp = false;
+      while (state.player.level < 100 && state.player.exp >= getExpRequiredForLevel(state.player.level)) {
+        state.player.exp -= getExpRequiredForLevel(state.player.level);
+        state.player.level += 1;
+        leveledUp = true;
+        // Every level grants passive skill boost
+        const skillKeys = Object.keys(state.skills);
+        const bonusKey = skillKeys[state.player.level % skillKeys.length];
+        state.skills[bonusKey] = Math.min(100, state.skills[bonusKey] + 1);
+      }
+
+      if (leveledUp) {
+        SoundFX.play('coin');
+        showToast(`🎉 เลื่อนระดับเป็น Lv.${state.player.level} (${getLevelTitle(state.player.level)})!`);
+        state.keyEvents.push(`วันที่ ${state.day}: เลื่อนระดับเป็น Lv.${state.player.level}`);
+      }
+      return gained;
+    }
+
+    // -------------------- SCREEN & MODAL NAVIGATION --------------------
+    function showScreen(id) {
+      ['screen-start', 'screen-creator', 'screen-stage', 'screen-number-select', 'screen-hub', 'screen-finale'].forEach(s => {
+        const el = document.getElementById(s);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+      }
+    }
+
+    function openModal(id) {
+      if (id === 'modal-inventory') renderModalInventory();
+      if (id === 'modal-queue-history') renderQueueHistory();
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const item = document.createElement('div');
+      item.className = 'px-3.5 py-2 rounded-2xl bg-slate-900/95 border border-emerald-400/60 text-white text-xs font-bold shadow-xl text-center transition-all';
+      item.textContent = msg;
+      box.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        setTimeout(() => item.remove(), 250);
+      }, 2400);
+    }
+
+    // -------------------- CHARACTER CREATOR --------------------
+    function openCreatorScreen() {
+      showScreen('screen-creator');
+      initCreatorSwatches();
+      updateCreatorPreview();
+    }
+
+    function initCreatorSwatches() {
+      const skinBox = document.getElementById('skin-swatches');
+      skinBox.innerHTML = SKIN_TONES.map(c => `
+        <button type="button" onclick="setCreatorOpt('skin','${c}')"
+          class="w-7 h-7 rounded-full border-2 ${creatorOpts.skin === c ? 'border-emerald-400 scale-110' : 'border-slate-600'}"
+          style="background:${c}"></button>
+      `).join('');
+
+      const hairBox = document.getElementById('hair-swatches');
+      hairBox.innerHTML = HAIR_COLORS.map(c => `
+        <button type="button" onclick="setCreatorOpt('hairColor','${c}')"
+          class="w-7 h-7 rounded-full border-2 ${creatorOpts.hairColor === c ? 'border-emerald-400 scale-110' : 'border-slate-600'}"
+          style="background:${c}"></button>
+      `).join('');
+    }
+
+    function setCreatorOpt(key, val) {
+      creatorOpts[key] = val;
+      if (key === 'gender') {
+        ['male', 'female'].forEach(g => {
+          const btn = document.getElementById(`opt-gender-${g}`);
+          btn.className = g === val
+            ? 'py-2 rounded-xl font-bold border border-emerald-400 bg-emerald-500/20 text-emerald-200'
+            : 'py-2 rounded-xl font-bold border border-slate-700 bg-slate-900 text-slate-400';
+        });
+      }
+      if (key === 'build') {
+        ['slim', 'fit', 'strong'].forEach(b => {
+          const btn = document.getElementById(`opt-build-${b}`);
+          btn.className = b === val
+            ? 'py-2 rounded-xl font-semibold border border-emerald-400 bg-emerald-500/20 text-emerald-200'
+            : 'py-2 rounded-xl font-semibold border border-slate-700 bg-slate-900 text-slate-400';
+        });
+      }
+      initCreatorSwatches();
+      updateCreatorPreview();
+    }
+
+    function updateCreatorPreview() {
+      const canvas = document.getElementById('creator-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(300, rect.width * 2);
+      canvas.height = Math.max(180, rect.height * 2);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+      const w = rect.width || 320;
+      const h = rect.height || 180;
+
+      // Sky & fairway backdrop
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#0284c7');
+      sky.addColorStop(0.6, '#bae6fd');
+      sky.addColorStop(0.61, '#15803d');
+      sky.addColorStop(1, '#064e3b');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sun
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.85)';
+      ctx.beginPath(); ctx.arc(w - 45, 35, 18, 0, Math.PI * 2); ctx.fill();
+
+      // Draw Full-Body Caddie in Mandatory Uniform
+      const previewChar = {
+        name: document.getElementById('inp-name').value || 'แคดดี้ใหม่',
+        gender: creatorOpts.gender,
+        build: creatorOpts.build,
+        face: parseInt(document.getElementById('inp-face').value || '0', 10),
+        hair: parseInt(document.getElementById('inp-hair').value || '0', 10),
+        skin: creatorOpts.skin,
+        hairColor: creatorOpts.hairColor,
+        role: 'caddie'
+      };
+      drawArticulatedCharacter(ctx, w * 0.5, h * 0.84, 1.08, previewChar, {
+        pose: 'idle',
+        mood: 'happy',
+        talking: false,
+        hasBag: true,
+        time: performance.now() / 1000
+      });
+    }
+
+    function submitApplication() {
+      const rawName = (document.getElementById('inp-name').value || '').trim();
+      const age = parseInt(document.getElementById('inp-age').value || '18', 10);
+      if (!rawName) {
+        showToast('กรุณากรอกชื่อตัวละครก่อนสมัคร');
+        return;
+      }
+      if (isNaN(age) || age < 18) {
+        showToast('ผู้สมัครแคดดี้ต้องมีอายุ 18 ปีขึ้นไป!');
+        document.getElementById('inp-age').value = 18;
+        return;
+      }
+
+      state = createDefaultState();
+      state.player.name = rawName;
+      state.player.age = age;
+      state.player.gender = creatorOpts.gender;
+      state.player.build = creatorOpts.build;
+      state.player.face = parseInt(document.getElementById('inp-face').value || '0', 10);
+      state.player.hair = parseInt(document.getElementById('inp-hair').value || '0', 10);
+      state.player.skin = creatorOpts.skin;
+      state.player.hairColor = creatorOpts.hairColor;
+      state.phase = 'training';
+      state.trainingStep = 0;
+
+      saveGame();
+      SoundFX.play('coin');
+      startTrainingStage(0);
+    }
+
+    // -------------------- FULL-SCREEN 2.5D ANIMATION ENGINE --------------------
+    function ensureStageLoop() {
+      if (animLoopId) cancelAnimationFrame(animLoopId);
+      const renderFrame = (now) => {
+        const canvas = document.getElementById('game-canvas');
+        if (canvas && !document.getElementById('screen-stage').classList.contains('hidden')) {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+            canvas.width = Math.floor(rect.width * dpr);
+            canvas.height = Math.floor(rect.height * dpr);
+          }
+          const ctx = canvas.getContext('2d');
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          render25DStage(ctx, rect.width, rect.height, now / 1000);
+          ctx.restore();
+        }
+        animLoopId = requestAnimationFrame(renderFrame);
+      };
+      animLoopId = requestAnimationFrame(renderFrame);
+    }
+
+    function toggleAnimSpeed() {
+      animSpeed = animSpeed === 1 ? 2 : 1;
+      document.getElementById('btn-speed').textContent = `${animSpeed}x`;
+      showToast(`ความเร็ว Animation: ${animSpeed}x`);
+    }
+
+    function skipCurrentAnimation() {
+      if (!activeStageContext) return;
+      activeStageContext.animTimer = 99;
+      if (activeStageContext.ball) {
+        activeStageContext.ball.progress = 1;
+      }
+      SoundFX.play('click');
+      showToast('ข้าม Animation ช่วงนี้แล้ว');
+    }
+
+    function render25DStage(ctx, w, h, t) {
+      if (!activeStageContext || !state) return;
+      const st = activeStageContext;
+      st.animTimer = (st.animTimer || 0) + 0.016 * animSpeed;
+
+      // Camera transform interpolation
+      const targetCam = getCameraTransform(st.camera || 'wide', w, h);
+      if (!st.camState) st.camState = { ...targetCam };
+      st.camState.scale += (targetCam.scale - st.camState.scale) * 0.08;
+      st.camState.offsetX += (targetCam.offsetX - st.camState.offsetX) * 0.08;
+      st.camState.offsetY += (targetCam.offsetY - st.camState.offsetY) * 0.08;
+
+      ctx.save();
+      ctx.translate(st.camState.offsetX, st.camState.offsetY);
+      ctx.scale(st.camState.scale, st.camState.scale);
+
+      // 1. Sky & Weather Gradient
+      const weatherId = state.weather ? state.weather.id : 'sunny';
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.56);
+      if (weatherId === 'rain' || weatherId === 'heavy_rain') {
+        skyGrad.addColorStop(0, '#1e293b');
+        skyGrad.addColorStop(1, '#475569');
+      } else if (weatherId === 'cloudy') {
+        skyGrad.addColorStop(0, '#334155');
+        skyGrad.addColorStop(1, '#94a3b8');
+      } else {
+        skyGrad.addColorStop(0, '#0369a1');
+        skyGrad.addColorStop(0.55, '#38bdf8');
+        skyGrad.addColorStop(1, '#bae6fd');
+      }
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(-100, -100, w + 200, h * 0.65);
+
+      // Sun or Clouds
+      if (weatherId === 'sunny' || weatherId === 'hot' || weatherId === 'cool') {
+        ctx.fillStyle = weatherId === 'hot' ? 'rgba(251,146,60,0.9)' : 'rgba(253,224,71,0.9)';
+        ctx.beginPath();
+        ctx.arc(w * 0.82, h * 0.16, 26, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Drifting clouds
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      for (let i = 0; i < 3; i++) {
+        const cx = ((t * (10 + i * 4) + i * 160) % (w + 140)) - 70;
+        const cy = h * (0.12 + i * 0.06);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 42, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Distant Mountains & Golf Course Horizon
+      ctx.fillStyle = '#065f46';
+      ctx.beginPath();
+      ctx.moveTo(-50, h * 0.54);
+      ctx.quadraticCurveTo(w * 0.25, h * 0.41, w * 0.52, h * 0.53);
+      ctx.quadraticCurveTo(w * 0.8, h * 0.39, w + 50, h * 0.54);
+      ctx.lineTo(w + 50, h * 0.62);
+      ctx.lineTo(-50, h * 0.62);
+      ctx.fill();
+
+      // 3. Perspective 2.5D Turf & Terrain Features
+      const turfGrad = ctx.createLinearGradient(0, h * 0.52, 0, h);
+      turfGrad.addColorStop(0, '#16a34a');
+      turfGrad.addColorStop(0.5, '#15803d');
+      turfGrad.addColorStop(1, '#052e16');
+      ctx.fillStyle = turfGrad;
+      ctx.fillRect(-100, h * 0.52, w + 200, h * 0.55);
+
+      // Fairway Perspective Strip
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.42, h * 0.53);
+      ctx.lineTo(w * 0.58, h * 0.53);
+      ctx.lineTo(w * 0.92, h * 0.95);
+      ctx.lineTo(w * 0.08, h * 0.95);
+      ctx.closePath();
+      ctx.fill();
+
+      // Terrain-specific visual elements (Water / Bunker / Trees / Green)
+      const terrain = st.terrain || 'fairway';
+      if (terrain === 'water') {
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.24, h * 0.66, 68, 22, -0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(186,230,253,0.65)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.24, h * 0.66, 45 + Math.sin(t * 3) * 6, 12, -0.1, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (terrain === 'bunker' || st.camera === 'green') {
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.76, h * 0.68, 52, 18, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (terrain === 'trees') {
+        for (let i = 0; i < 4; i++) {
+          const tx = w * (0.1 + i * 0.06);
+          const ty = h * (0.54 + (i % 2) * 0.04);
+          ctx.fillStyle = '#064e3b';
+          ctx.beginPath();
+          ctx.moveTo(tx, ty - 42);
+          ctx.lineTo(tx - 18, ty);
+          ctx.lineTo(tx + 18, ty);
+          ctx.fill();
+        }
+      }
+
+      // Putting Green & Flagstick
+      const greenX = st.camera === 'green' ? w * 0.62 : w * 0.72;
+      const greenY = st.camera === 'green' ? h * 0.66 : h * 0.57;
+      const greenRx = st.camera === 'green' ? 115 : 54;
+      const greenRy = st.camera === 'green' ? 42 : 18;
+      ctx.fillStyle = '#4ade80';
+      ctx.beginPath();
+      ctx.ellipse(greenX, greenY, greenRx, greenRy, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Putting slope grid lines when reading green
+      if (st.camera === 'green' || st.action === 'read_green') {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(greenX - 55, greenY + 12);
+        ctx.quadraticCurveTo(greenX - 10, greenY - 14, greenX + 22, greenY - 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Cup & Flagpole
+      const cupX = greenX + 22;
+      const cupY = greenY - 2;
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.ellipse(cupX, cupY, 5, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cupX, cupY); ctx.lineTo(cupX, cupY - 46); ctx.stroke();
+      // Fluttering red flag
+      const wave = Math.sin(t * 7) * 3;
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.moveTo(cupX, cupY - 46);
+      ctx.lineTo(cupX + 20, cupY - 40 + wave);
+      ctx.lineTo(cupX, cupY - 34);
+      ctx.fill();
+
+      // 4. Draw Characters in Scene (Group Golf Flight or Training)
+      const chars = st.characters || [];
+      chars.forEach((ch, idx) => {
+        const walkOffset = ch.walking ? Math.sin(t * 4 + idx) * 6 : 0;
+        const charId = ch.charId || (ch.isPlayer ? 'player' : `npc_${idx}`);
+        const isThisCharSpeaking = SpeechState.isSpeaking && SpeechState.activeSpeakerId === charId;
+        const activeMood = isThisCharSpeaking ? SpeechState.currentEmotion : (ch.mood || 'happy');
+
+        drawArticulatedCharacter(ctx, ch.x + walkOffset, ch.y, ch.scale || 1, ch.appearance, {
+          pose: ch.pose || 'idle',
+          mood: activeMood,
+          talking: isThisCharSpeaking,
+          mouthOpen: isThisCharSpeaking ? SpeechState.mouthOpen : 0,
+          hasBag: ch.hasBag || false,
+          time: t
+        });
+        // Floating Name Tag above character
+        ctx.fillStyle = isThisCharSpeaking ? 'rgba(5, 150, 105, 0.92)' : 'rgba(15, 23, 42, 0.78)';
+        const label = (isThisCharSpeaking ? '🎙️ ' : '') + (ch.label || '');
+        if (label) {
+          const tw = ctx.measureText(label).width + 12;
+          ctx.beginPath();
+          ctx.roundRect(ch.x + walkOffset - tw / 2, ch.y - 118 * (ch.scale || 1), tw, 16, 6);
+          ctx.fill();
+          ctx.fillStyle = ch.isPlayer ? '#6ee7b7' : '#f8fafc';
+          ctx.font = 'bold 10px Prompt, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, ch.x + walkOffset, ch.y - 107 * (ch.scale || 1));
+        }
+      });
+
+      // 5. Golf Ball Trajectory & Putting Roll Animation
+      if (st.ball && st.ball.active) {
+        st.ball.progress = Math.min(1, st.ball.progress + 0.018 * animSpeed);
+        const p = st.ball.progress;
+        const bx = st.ball.startX + (st.ball.endX - st.ball.startX) * p + (st.ball.curveX || 0) * Math.sin(p * Math.PI);
+        const arc = st.ball.isPutt ? 0 : Math.sin(p * Math.PI) * (st.ball.arcHeight || 75);
+        const by = st.ball.startY + (st.ball.endY - st.ball.startY) * p - arc;
+
+        // Ball shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.beginPath();
+        ctx.ellipse(bx, by + arc + 3, 4, 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Ball trail
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(st.ball.startX, st.ball.startY);
+        ctx.quadraticCurveTo((st.ball.startX + st.ball.endX) / 2, Math.min(st.ball.startY, st.ball.endY) - (st.ball.isPutt ? 0 : st.ball.arcHeight * 0.8), bx, by);
+        ctx.stroke();
+
+        // White golf ball
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(bx, by, st.ball.isPutt ? 4.5 : 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Impact splash / cup sparkle at completion
+        if (p >= 1) {
+          ctx.fillStyle = st.ball.resultType === 'water' ? '#38bdf8' : st.ball.resultType === 'bunker' ? '#fde047' : '#34d399';
+          for (let s = 0; s < 6; s++) {
+            const ang = (s / 6) * Math.PI * 2 + t * 4;
+            ctx.beginPath();
+            ctx.arc(bx + Math.cos(ang) * 12, by + Math.sin(ang) * 8, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // 6. Weather Particles (Rain / Wind streaks)
+      if (weatherId === 'rain' || weatherId === 'heavy_rain') {
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.55)';
+        ctx.lineWidth = 1.2;
+        const drops = weatherId === 'heavy_rain' ? 55 : 28;
+        for (let i = 0; i < drops; i++) {
+          const rx = ((i * 53 + t * 240) % (w + 60)) - 30;
+          const ry = ((i * 97 + t * 520) % h);
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 5, ry + 14);
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function getCameraTransform(preset, w, h) {
+      if (preset === 'closeup') {
+        return { scale: 1.28, offsetX: -w * 0.1, offsetY: -h * 0.14 };
+      }
+      if (preset === 'green') {
+        return { scale: 1.22, offsetX: -w * 0.14, offsetY: -h * 0.1 };
+      }
+      if (preset === 'fairway') {
+        return { scale: 1.08, offsetX: -w * 0.04, offsetY: -h * 0.03 };
+      }
+      return { scale: 1.0, offsetX: 0, offsetY: 0 };
+    }
+
+    // Articulated Full-Body Character Renderer (Enforces Caddie Uniform for Caddies)
+    function drawArticulatedCharacter(ctx, x, y, scale, char, opts) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      const t = opts.time || 0;
+      const pose = opts.pose || 'idle';
+      const bob = pose === 'walking' ? Math.abs(Math.sin(t * 8)) * 4 : Math.sin(t * 2.5) * 1.5;
+      const buildMult = char.build === 'strong' ? 1.16 : char.build === 'slim' ? 0.9 : 1.0;
+
+      // Ground contact shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.32)';
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 18 * buildMult, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const legSwing = pose === 'walking' ? Math.sin(t * 8) * 6 : 0;
+
+      if (char.role === 'caddie') {
+        // MANDATORY STANDARD CADDIE UNIFORM:
+        // 4) White Sneakers
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.roundRect(-11, -7 + legSwing * 0.3, 9, 7, 3); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(2, -7 - legSwing * 0.3, 9, 7, 3); ctx.fill();
+
+        // 3) Long Trousers (Dark Navy / Charcoal Uniform Pants)
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(-9 * buildMult, -38 + bob, 7 * buildMult, 32);
+        ctx.fillRect(2 * buildMult, -38 + bob, 7 * buildMult, 32);
+
+        // 2) Fitted Long-Sleeve Shirt (Emerald & White Course Uniform)
+        ctx.fillStyle = '#059669';
+        ctx.beginPath();
+        ctx.roundRect(-12 * buildMult, -66 + bob, 24 * buildMult, 30, 6);
+        ctx.fill();
+        // Uniform collar & stripe
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fillRect(-4, -66 + bob, 8, 12);
+
+        // Long Sleeves & Arms (Pose dependent)
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 6 * buildMult;
+        ctx.lineCap = 'round';
+        if (pose === 'point_wind' || pose === 'read_green') {
+          // Pointing arm extended
+          ctx.beginPath(); ctx.moveTo(10 * buildMult, -60 + bob); ctx.lineTo(28, -68 + bob); ctx.stroke();
+          ctx.fillStyle = char.skin; ctx.beginPath(); ctx.arc(29, -68 + bob, 3.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.beginPath(); ctx.moveTo(-11 * buildMult, -60 + bob); ctx.lineTo(-15 * buildMult, -42 + bob); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(11 * buildMult, -60 + bob); ctx.lineTo(15 * buildMult, -42 + bob); ctx.stroke();
+        }
+
+        // Golf Bag carried on shoulder/side
+        if (opts.hasBag) {
+          ctx.save();
+          ctx.translate(-18 * buildMult, -52 + bob);
+          ctx.rotate(-0.22);
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.roundRect(-6, -12, 12, 34, 4); ctx.fill();
+          ctx.fillStyle = '#10b981';
+          ctx.fillRect(-6, -4, 12, 6);
+          // Club heads sticking out
+          ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-2, -12); ctx.lineTo(-5, -22); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(2, -12); ctx.lineTo(5, -21); ctx.stroke();
+          ctx.restore();
+        }
+      } else {
+        // Golfer Outfit (Polo + Golf Slacks/Skirt)
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(-10, -7, 8, 7);
+        ctx.fillRect(2, -7, 8, 7);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(-9, -38 + bob, 7, 31);
+        ctx.fillRect(2, -38 + bob, 7, 31);
+        ctx.fillStyle = char.shirtColor || '#0284c7';
+        ctx.beginPath(); ctx.roundRect(-12, -66 + bob, 24, 30, 6); ctx.fill();
+
+        // Golfer Swing Animation
+        const swingAngle = pose === 'swing' ? Math.sin(t * 9) * 1.4 : (pose === 'putt' ? Math.sin(t * 5) * 0.45 : 0.2);
+        ctx.save();
+        ctx.translate(8, -56 + bob);
+        ctx.rotate(swingAngle);
+        ctx.strokeStyle = char.skin; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(12, 14); ctx.stroke();
+        // Golf club shaft & head
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(12, 14); ctx.lineTo(24, 34); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(22, 33, 6, 3);
+        ctx.restore();
+      }
+
+      // Head & Hair
+      const headY = -79 + bob;
+      ctx.fillStyle = char.hairColor || '#18181b';
+      if ((char.hair || 0) >= 1) {
+        ctx.beginPath(); ctx.arc(0, headY + 2, 13, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = char.skin || '#F3C6A5';
+      ctx.beginPath(); ctx.arc(0, headY, 11, 0, Math.PI * 2); ctx.fill();
+
+      // Dynamic Facial Expression (Eyes & Mouth)
+      ctx.fillStyle = '#0f172a';
+      if (opts.mood === 'angry' || opts.mood === 'stressed' || opts.mood === 'annoyed') {
+        // Furrowed brows
+        ctx.lineWidth = 1.5; ctx.strokeStyle = '#0f172a';
+        ctx.beginPath(); ctx.moveTo(-6, headY - 4); ctx.lineTo(-2, headY - 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(6, headY - 4); ctx.lineTo(2, headY - 2); ctx.stroke();
+      } else if (opts.mood === 'excited' || opts.mood === 'cheerful' || opts.mood === 'laughing') {
+        // Raised happy brows
+        ctx.lineWidth = 1.3; ctx.strokeStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(-4, headY - 3, 2.5, Math.PI, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(4, headY - 3, 2.5, Math.PI, Math.PI * 2); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(-4, headY - 1, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(4, headY - 1, 1.4, 0, Math.PI * 2); ctx.fill();
+
+      // Mouth (Strictly animates ONLY for the active speaker in sync with syllable envelope)
+      ctx.strokeStyle = '#991b1b';
+      ctx.lineWidth = 1.6;
+      if (opts.talking) {
+        const openAmt = Math.max(0.15, opts.mouthOpen || 0.5);
+        ctx.fillStyle = '#991b1b';
+        ctx.beginPath();
+        ctx.ellipse(0, headY + 4, 3.2, 1.2 + openAmt * 2.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (opts.mood === 'angry' || opts.mood === 'stressed' || opts.mood === 'annoyed') {
+        ctx.beginPath(); ctx.arc(0, headY + 6, 3.5, Math.PI, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(0, headY + 3, 3.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      }
+
+      // 1) Mandatory Wide-Brimmed Sun Hat for Caddies
+      if (char.role === 'caddie') {
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath(); ctx.ellipse(0, headY - 9, 22, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath(); ctx.arc(0, headY - 10, 10, Math.PI, Math.PI * 2); ctx.fill();
+        // Emerald hat ribbon
+        ctx.fillStyle = '#059669';
+        ctx.fillRect(-10, headY - 11, 20, 2.5);
+      } else {
+        // Golfer visor/cap
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(0, headY - 7, 10, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.fillRect(-2, headY - 8, 15, 2.5);
+      }
+
+      ctx.restore();
+    }
+
+    // -------------------- 9-STAGE INTERACTIVE TRAINEE ACADEMY --------------------
+    function startTrainingStage(stepIdx) {
+      state.phase = 'training';
+      state.trainingStep = stepIdx;
+      const stage = TRAINING_STAGES[stepIdx];
+      showScreen('screen-stage');
+      SoundFX.startAmbientBGM();
+      document.getElementById('btn-stage-bag').classList.add('hidden');
+      document.getElementById('flight-roster-bar').classList.add('hidden');
+
+      document.getElementById('stage-badge').textContent = 'ศูนย์ฝึกแคดดี้';
+      document.getElementById('stage-title').textContent = stage.title;
+      document.getElementById('stage-weather-info').textContent = '☀️ สนามฝึกซ้อม Royal Emerald Valley';
+      updateStageMiniStats();
+
+      const trainerProfileKey = stage.speaker.includes('ฟ้า') ? 'c_fah'
+        : stage.speaker.includes('เล็ก') ? 'c_lek'
+        : stage.speaker.includes('เอก') ? 'c_ek'
+        : stage.speaker.includes('ณิชา') ? 'g_biz_nicha'
+        : 'chief_somchai';
+      const trainerEmotion = stage.action === 'graduate' || stage.action === 'field_trial' ? 'cheerful' : 'polite';
+
+      // Configure 2.5D animated scene for this training stage
+      activeStageContext = {
+        mode: 'training',
+        camera: stage.camera,
+        terrain: stage.action === 'read_green' ? 'green' : 'fairway',
+        action: stage.action,
+        animTimer: 0,
+        characters: [
+          {
+            charId: 'player',
+            x: 115, y: 265, scale: 1.05, isPlayer: true, label: `${state.player.name} (ฝึกหัด)`,
+            pose: stage.action === 'walking' ? 'walking' : stage.action,
+            mood: 'cheerful', hasBag: true,
+            appearance: { ...state.player, role: 'caddie' }
+          },
+          {
+            charId: 'trainer',
+            x: 235, y: 255, scale: 1.05, isPlayer: false, label: stage.speaker.split(' ')[0],
+            pose: stage.action === 'field_trial' ? 'putt' : 'idle',
+            mood: trainerEmotion, hasBag: stage.speaker.includes('แคดดี้'),
+            appearance: {
+              gender: stage.speaker.includes('ฟ้า') || stage.speaker.includes('ณิชา') ? 'female' : 'male',
+              skin: '#D99B72', hairColor: '#18181b', hair: 1, build: 'fit',
+              role: stage.speaker.includes('ณิชา') ? 'golfer' : 'caddie',
+              shirtColor: '#ec4899'
+            }
+          }
+        ],
+        ball: stage.action === 'read_green' || stage.action === 'field_trial'
+          ? { active: true, isPutt: true, startX: 195, startY: 235, endX: 252, endY: 215, curveX: -14, progress: 0, resultType: 'cup' }
+          : null
+      };
+
+      document.getElementById('dlg-avatar').textContent = '🎓';
+      document.getElementById('dlg-speaker').textContent = stage.speaker;
+      document.getElementById('dlg-tag').textContent = stage.tag;
+      document.getElementById('dlg-mood').textContent = EMOTION_MODIFIERS[trainerEmotion].label;
+      document.getElementById('dlg-text').textContent = stage.text;
+      applySubtitleVisibility();
+
+      // Speak Trainer's Thai Voice Line
+      SpeechState.lastDialoguePayload = {
+        speakerId: 'trainer',
+        profileKey: trainerProfileKey,
+        text: stage.text,
+        emotion: trainerEmotion
+      };
+      VoiceManager.speak(SpeechState.lastDialoguePayload);
+
+      const choicesEl = document.getElementById('dlg-choices');
+      choicesEl.innerHTML = stage.choices.map((c, idx) => `
+        <button onclick="handleTrainingChoice(${stepIdx}, ${idx})"
+          class="btn-game w-full text-left px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-xs font-bold text-emerald-100">
+          ▸ ${c.text}
+        </button>
+      `).join('');
+
+      ensureStageLoop();
+      saveGame();
+    }
+
+    function handleTrainingChoice(stepIdx, choiceIdx) {
+      const stage = TRAINING_STAGES[stepIdx];
+      const choice = stage.choices[choiceIdx];
+
+      // Disable buttons during Q&A voice exchange so player hears their character speak first
+      document.querySelectorAll('#dlg-choices button').forEach(b => b.disabled = true);
+      document.getElementById('dlg-speaker').textContent = `${state.player.name} (ตอบกลับ)`;
+      document.getElementById('dlg-text').textContent = `"${choice.text}"`;
+
+      const expGained = grantExp(choice.exp, `train_${stepIdx}_${choiceIdx}`, choice.skill);
+      if (choice.isTrialTip) {
+        state.player.wallet += 300;
+        state.player.totalTips += 300;
+      }
+
+      VoiceManager.speak({
+        speakerId: 'player',
+        profileKey: getPlayerVoiceProfileKey(),
+        text: choice.text,
+        emotion: 'cheerful',
+        onEnd: () => {
+          SoundFX.play(choice.isTrialTip || choice.isGraduate ? 'coin' : 'cup');
+          showToast(`${choice.note} (+${expGained} EXP)`);
+          if (choice.isGraduate || stepIdx + 1 >= TRAINING_STAGES.length) {
+            state.phase = 'number_select';
+            saveGame();
+            openNumberSelectScreen();
+          } else {
+            startTrainingStage(stepIdx + 1);
+          }
+        }
+      });
+    }
+
+    function openHubScreen() {
+      showScreen('screen-hub');
+      updateHubUI();
+      startAutoQueueLoop();
+    }
+
+    function getNumbersAhead() {
+      const pNum = state.player.number;
+      const cur = state.queue.currentNum;
+      if (state.queue.playerStatus === 'passed_wait') {
+        // Must wait until all remaining customers clear or full wrap
+        return Math.min(state.queue.customersLeftToday, 35);
+      }
+      if (pNum >= cur) return pNum - cur;
+      return (500 - cur) + pNum;
+    }
+
+    function startAutoQueueLoop() {
+      if (queueTimerId) clearInterval(queueTimerId);
+      queueTimerId = setInterval(() => {
+        if (!state || state.phase !== 'hub') return;
+        // Pause auto-tick if Turn Alert Modal is currently open
+        if (!document.getElementById('modal-turn-alert').classList.contains('hidden')) return;
+
+        advanceQueueStep(1);
+      }, 1800);
+    }
+
+    function advanceQueueStep(steps = 1) {
+      if (!state || state.phase !== 'hub') return;
+
+      for (let s = 0; s < steps; s++) {
+        // Check end of shift (15:30 = 930 mins)
+        if (state.timeMinutes >= 15 * 60 + 30) {
+          state.queue.playerStatus = 'shift_ended';
+          document.getElementById('q-live-ticker').textContent = '🕒 หมดเวลาทำงาน 15:30 น. แล้ว กรุณากดจบบันทึกประจำวัน';
+          updateHubUI();
+          return;
+        }
+
+        // Time progresses slightly each tick
+        state.timeMinutes += 3;
+
+        // Subtle survival drain while waiting at course
+        state.survival.thirst = Math.max(0, state.survival.thirst - 0.5);
+        state.survival.hunger = Math.max(0, state.survival.hunger - 0.4);
+        if (state.weather.id === 'hot' || state.weather.id === 'sunny') {
+          state.survival.heat = Math.min(100, state.survival.heat + 0.5);
+        }
+
+        if (state.queue.playerStatus !== 'waiting' && state.queue.playerStatus !== 'passed_wait') {
+          updateHubUI();
+          return;
+        }
+
+        if (state.queue.customersLeftToday <= 0) {
+          state.queue.playerStatus = 'shift_ended';
+          document.getElementById('q-live-ticker').textContent = '🏁 ลูกค้าวันนี้รับบริการครบหมดแล้ว! สามารถพักผ่อนหรือจบบันทึกประจำวันได้';
+          updateHubUI();
+          return;
+        }
+
+        // Check if current calling number is Player's number!
+        if (state.queue.playerStatus === 'waiting' && state.queue.currentNum === state.player.number) {
+          updateHubUI();
+          triggerPlayerTurnAlert();
+          return; // Stop fast-forward immediately on player turn
+        }
+
+        // Otherwise, advance queue number & simulate NPC caddie taking bag if occupied
+        const curNum = state.queue.currentNum;
+        const npc = state.npcCaddies.find(c => c.num === curNum);
+        if (npc) {
+          const npcTip = 300 + Math.floor((npc.skill / 100) * 350) + Math.floor(Math.random() * 150);
+          npc.earnings += npcTip;
+          state.queue.customersLeftToday = Math.max(0, state.queue.customersLeftToday - 1);
+          document.getElementById('q-live-ticker').textContent = `✅ เบอร์ #${String(curNum).padStart(3, '0')} (${npc.name}) รับกระเป๋าลูกค้าออกรอบแล้ว`;
+        } else if (state.occupiedNumbers.includes(curNum)) {
+          state.queue.customersLeftToday = Math.max(0, state.queue.customersLeftToday - 1);
+          document.getElementById('q-live-ticker').textContent = `⛳ เบอร์ #${String(curNum).padStart(3, '0')} รับกระเป๋าลูกค้าออกรอบไปแล้ว`;
+        } else {
+          document.getElementById('q-live-ticker').textContent = `📢 เรียกคิวเบอร์ #${String(curNum).padStart(3, '0')} (ว่าง) -> ข้ามไปเบอร์ถัดไป`;
+        }
+
+        // Increment circular queue 1..500
+        state.queue.currentNum = curNum >= 500 ? 1 : curNum + 1;
+
+        // If player was in 'passed_wait', allow returning to 'waiting' once 20 numbers pass
+        if (state.queue.playerStatus === 'passed_wait' && Math.random() < 0.08) {
+          state.queue.playerStatus = 'waiting';
+          showToast('🔄 คิวรอบหลักวนครบแล้ว เบอร์ของคุณกลับเข้าคิวตามเงื่อนไข Pass!');
+        }
+      }
+
+      updateHubUI();
+      saveGame();
+    }
+
+    function fastForwardQueue() {
+      if (state.queue.playerStatus !== 'waiting' && state.queue.playerStatus !== 'passed_wait') {
+        showToast('คุณไม่ได้อยู่ในคิวรอรับงานขณะนี้');
+        return;
+      }
+      SoundFX.play('click');
+      // Advance up to 40 steps at once, auto-pausing if player's turn arrives
+      advanceQueueStep(40);
+    }
+
+    function triggerPlayerTurnAlert() {
+      SoundFX.play('alert');
+      const flight = generateGolfFlight();
+      activeStageContext = { pendingFlight: flight };
+
+      const numStr = String(state.player.number).padStart(3, '0');
+      document.getElementById('alert-caddie-num').textContent = numStr;
+      document.getElementById('alert-flight-preview').textContent =
+        `ก๊วน ${flight.golfers.length} ท่าน: ${flight.golfers.map(g => g.name).join(', ')} • ร่วมงานกับแคดดี้ ${flight.coCaddies.map(c => c.name).join(', ')}`;
+      document.getElementById('alert-pass-left').textContent = state.quotas.passRemaining;
+
+      // Announcer voice callout for player's caddie number
+      VoiceManager.speak({
+        speakerId: 'queue_master',
+        profileKey: 'queue_master',
+        text: `ขอเชิญแคดดี้หมายเลข ${numStr} รับกระเป๋านักกอล์ฟที่จุดปล่อยตัวค่ะ`,
+        emotion: 'excited'
+      });
+
+      turnSecondsLeft = 10;
+      document.getElementById('alert-countdown').textContent = turnSecondsLeft;
+      document.getElementById('modal-turn-alert').classList.remove('hidden');
+
+      if (turnCountdownId) clearInterval(turnCountdownId);
+      turnCountdownId = setInterval(() => {
+        turnSecondsLeft -= 1;
+        document.getElementById('alert-countdown').textContent = Math.max(0, turnSecondsLeft);
+        if (turnSecondsLeft <= 0) {
+          clearInterval(turnCountdownId);
+          handleAutoPassTimeout();
+        }
+      }, 1000);
+    }
+
+    function acceptTurnNow() {
+      if (turnCountdownId) clearInterval(turnCountdownId);
+      closeModal('modal-turn-alert');
+      const flight = (activeStageContext && activeStageContext.pendingFlight) || generateGolfFlight();
+
+      state.queue.history.unshift({
+        day: state.day,
+        time: formatTime(state.timeMinutes),
+        type: 'รับงานตามคิว',
+        detail: `เบอร์ #${String(state.player.number).padStart(3, '0')} รับก๊วน ${flight.golfers.length} ท่าน`
+      });
+
+      // Advance queue past player's number so next numbers continue cleanly
+      state.queue.currentNum = state.player.number >= 500 ? 1 : state.player.number + 1;
+      state.queue.customersLeftToday = Math.max(0, state.queue.customersLeftToday - 1);
+      startGolfFlightRound(flight);
+    }
+
+    function declineTurnNow() {
+      if (turnCountdownId) clearInterval(turnCountdownId);
+      closeModal('modal-turn-alert');
+      executePassLogic('ผู้เล่นกดขอ Pass คิว');
+    }
+
+    function handleAutoPassTimeout() {
+      closeModal('modal-turn-alert');
+      executePassLogic('หมดเวลาตัดสินใจ (Auto-Pass)');
+    }
+
+    function triggerManualPass() {
+      if (state.queue.playerStatus !== 'waiting') {
+        showToast('คุณไม่ได้อยู่ในคิวรอรับงาน');
+        return;
+      }
+      executePassLogic('ขอพักคิวล่วงหน้า');
+    }
+
+    function executePassLogic(reason) {
+      if (state.quotas.passRemaining > 0) {
+        state.quotas.passRemaining -= 1;
+        state.queue.playerStatus = 'passed_wait';
+        state.queue.currentNum = state.player.number >= 500 ? 1 : state.player.number + 1;
+        state.queue.history.unshift({
+          day: state.day,
+          time: formatTime(state.timeMinutes),
+          type: 'Pass คิว',
+          detail: `${reason} (เหลือสิทธิ์ Pass ${state.quotas.passRemaining}/5)`
+        });
+        showToast(`⏭ บันทึก Pass คิว (${reason}) • เหลือสิทธิ์ ${state.quotas.passRemaining}/5 ครั้ง`);
+      } else {
+        // Exhausted all 5 Passes -> Apply official course penalty!
+        const fine = 150;
+        state.player.wallet = Math.max(0, state.player.wallet - fine);
+        state.player.totalExpenses += fine;
+        state.queue.playerStatus = 'shift_ended';
+        state.queue.currentNum = state.player.number >= 500 ? 1 : state.player.number + 1;
+        state.queue.history.unshift({
+          day: state.day,
+          time: formatTime(state.timeMinutes),
+          type: 'บทลงโทษผิดกฎคิว',
+          detail: `สิทธิ์ Pass ครบ 5 ครั้งแล้ว! ถูกปรับ ฿${fine} และตัดสิทธิ์คิววันนี้`
+        });
+        SoundFX.play('alert');
+        showToast(`⚠️ สิทธิ์ Pass ครบ 5 ครั้งแล้ว! ถูกปรับ ฿${fine} และตัดคิววันนี้`);
+      }
+      updateHubUI();
+      saveGame();
+    }
+
+    function rejoinQueue() {
+      if (state.timeMinutes >= 14 * 60 + 30) {
+        showToast('ใกล้หมดเวลา 15:30 น. แล้ว ไม่สามารถรับรอบใหม่ได้');
+        return;
+      }
+      if (state.queue.customersLeftToday <= 0) {
+        showToast('ลูกค้าในสนามวันนี้หมดแล้ว');
+        return;
+      }
+      state.queue.playerStatus = 'waiting';
+      showToast('🔄 กลับเข้าสู่คิวเพื่อรับงานรอบถัดไปในวันนี้แล้ว!');
+      updateHubUI();
+      saveGame();
+    }
+
+    function takeDayLeave() {
+      if (state.quotas.leaveRemaining <= 0) {
+        showToast('❌ สิทธิ์ลางานครบ 3 วันแล้ว ไม่สามารถลาเพิ่มได้!');
+        return;
+      }
+      if (state.queue.roundsToday > 0) {
+        showToast('วันนี้คุณออกรอบไปแล้ว ไม่จำเป็นต้องใช้วันลา');
+        return;
+      }
+      state.quotas.leaveRemaining -= 1;
+      state.queue.playerStatus = 'off_today';
+      state.survival.energy = Math.min(100, state.survival.energy + 35);
+      state.survival.health = Math.min(100, state.survival.health + 15);
+      state.survival.heat = Math.max(10, state.survival.heat - 20);
+      state.queue.history.unshift({
+        day: state.day,
+        time: formatTime(state.timeMinutes),
+        type: 'ลางานเต็มวัน',
+        detail: `ใช้สิทธิ์ลางานพักผ่อน (เหลือวันลา ${state.quotas.leaveRemaining}/3 วัน)`
+      });
+      showToast(`🏖️ ลางานวันนี้สำเร็จ! ร่างกายฟื้นฟู (เหลือวันลา ${state.quotas.leaveRemaining}/3)`);
+      updateHubUI();
+      saveGame();
+    }
+
+    // -------------------- GROUP GOLF FLIGHT (2–4 GOLFERS + MULTIPLE CADDIES) --------------------
+    function generateGolfFlight(forcedGolferId = null) {
+      const flightSize = Math.floor(Math.random() * 3) + 2; // 2 to 4 golfers
+      const pool = [...state.golfers].sort(() => Math.random() - 0.5);
+      const selectedGolfers = [];
+
+      if (forcedGolferId) {
+        const fg = state.golfers.find(g => g.id === forcedGolferId);
+        if (fg) selectedGolfers.push(fg);
+      }
+      for (const g of pool) {
+        if (selectedGolfers.length >= flightSize) break;
+        if (!selectedGolfers.some(x => x.id === g.id)) {
+          selectedGolfers.push(g);
+        }
+      }
+
+      // First golfer is Player's assigned golfer; others are paired with NPC caddies
+      const coCaddies = [...state.npcCaddies]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, selectedGolfers.length - 1);
+
+      return {
+        golfers: selectedGolfers,
+        assignedGolfer: selectedGolfers[0],
+        coCaddies,
+        satisfaction: 65, // 0..100 for player's golfer
+        currentHoleIndex: 0
+      };
+    }
+
+    function acceptDirectBooking() {
+      const gId = state.queue.directBookingGolferId;
+      if (!gId) return;
+      state.queue.directBookingGolferId = null;
+      const flight = generateGolfFlight(gId);
+      state.queue.history.unshift({
+        day: state.day,
+        time: formatTime(state.timeMinutes),
+        type: 'จองตรงข้ามคิว',
+        detail: `นายประจำ ${flight.assignedGolfer.name} จองตัวตรงข้ามคิว!`
+      });
+      showToast(`📲 รับงานจองตรงจาก ${flight.assignedGolfer.name} ข้ามคิวทันที!`);
+      startGolfFlightRound(flight);
+    }
+
+    function startGolfFlightRound(flight) {
+      state.phase = 'flight';
+      state.queue.playerStatus = 'working';
+      state.queue.roundsToday += 1;
+
+      showScreen('screen-stage');
+      document.getElementById('btn-stage-bag').classList.remove('hidden');
+      document.getElementById('flight-roster-bar').classList.remove('hidden');
+      document.getElementById('stage-badge').textContent = `วันที่ ${state.day} • รอบที่ ${state.queue.roundsToday}`;
+
+      // Render Flight Roster Bar
+      const rosterEl = document.getElementById('flight-roster-bar');
+      rosterEl.innerHTML = flight.golfers.map((g, idx) => {
+        const cadName = idx === 0 ? `${state.player.name} (คุณ)` : (flight.coCaddies[idx - 1]?.name || 'NPC');
+        return `
+          <div class="glass-panel px-2.5 py-1 rounded-xl text-[10px] shrink-0 flex items-center gap-1.5 ${idx === 0 ? 'border-emerald-400' : ''}">
+            <span>${g.avatar}</span>
+            <div>
+              <div class="font-bold text-white">${g.name} ${idx === 0 ? '⭐' : ''}</div>
+              <div class="text-slate-400">แคดดี้: ${cadName}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      ensureStageLoop();
+      playHoleInFlight(flight, 0);
+    }
+
+    function playHoleInFlight(flight, holeIdx) {
+      // Check emergency collapse warning
+      if (state.survival.health <= 10 || state.survival.energy <= 5) {
+        showToast('🚨 ร่างกายอ่อนเพลียวิกฤต! ถูกส่งตัวไปห้องพยาบาลสนามทันที');
+        state.survival.health = 45;
+        state.survival.energy = 40;
+        state.player.wallet = Math.max(0, state.player.wallet - 150);
+        state.player.totalExpenses += 150;
+        finishGolfFlight(flight, true);
+        return;
+      }
+
+      if (holeIdx >= HOLES_18.length) {
+        finishGolfFlight(flight, false);
+        return;
+      }
+
+      flight.currentHoleIndex = holeIdx;
+      const hole = HOLES_18[holeIdx];
+      const golfer = flight.assignedGolfer;
+      const coCaddie = flight.coCaddies[0] || state.npcCaddies[0];
+
+      // Advance clock (~11 mins per hole) & apply weather/body drain
+      state.timeMinutes += 11;
+      const wMult = state.weather.energyMult;
+      state.survival.energy = Math.max(0, Math.round(state.survival.energy - 3.2 * wMult));
+      state.survival.thirst = Math.max(0, Math.round(state.survival.thirst - 3.8));
+      state.survival.hunger = Math.max(0, Math.round(state.survival.hunger - 2.8));
+      state.survival.heat = Math.min(100, Math.max(0, Math.round(state.survival.heat + state.weather.heatDelta * 0.45)));
+      state.survival.cold = Math.min(100, Math.max(0, Math.round(state.survival.cold + state.weather.coldDelta * 0.45)));
+      if (state.survival.thirst === 0 || state.survival.hunger === 0 || state.survival.heat >= 90) {
+        state.survival.health = Math.max(5, state.survival.health - 5);
+        showToast('⚠️ ร่างกายขาดน้ำ/ความร้อนสูง! กดเปิด "🎒 กระเป๋า" เพื่อกิน/ดื่ม/ใช้ของ');
+      }
+
+      updateStageMiniStats();
+      document.getElementById('stage-title').textContent = `หลุม ${hole.num}/18 • Par ${hole.par} (${hole.yards} หลา)`;
+      document.getElementById('stage-weather-info').textContent = `${state.weather.icon} ${state.weather.name} • ${hole.name} (${hole.slope})`;
+
+      // Build animated 2.5D characters for the entire Golf Flight walking together
+      const stageChars = [
+        {
+          charId: 'player',
+          x: 95, y: 268, scale: 1.04, isPlayer: true, label: `${state.player.name} (คุณ)`,
+          pose: 'point_wind', mood: state.survival.energy < 25 ? 'tired' : 'cheerful', hasBag: true,
+          appearance: { ...state.player, role: 'caddie' }
+        },
+        {
+          charId: golfer.id,
+          x: 165, y: 256, scale: 1.04, isPlayer: false, label: golfer.name,
+          pose: 'swing', mood: flight.satisfaction >= 70 ? 'cheerful' : flight.satisfaction < 45 ? 'annoyed' : 'polite',
+          hasBag: false,
+          appearance: { gender: golfer.gender, skin: '#F3C6A5', hairColor: '#18181b', hair: 1, build: 'fit', role: 'golfer', shirtColor: '#0284c7' }
+        }
+      ];
+
+      if (coCaddie) {
+        stageChars.push({
+          charId: coCaddie.id,
+          x: 255, y: 245, scale: 0.94, isPlayer: false, label: `${coCaddie.name} (#${coCaddie.num})`,
+          pose: 'walking', mood: 'cheerful', hasBag: true,
+          appearance: { gender: 'female', skin: '#D99B72', hairColor: '#451a03', hair: 2, build: 'slim', role: 'caddie' }
+        });
+      }
+
+      // Dynamic Scenario & Choices per Hole (Varied tactical & interpersonal situations)
+      const scenario = buildHoleScenario(hole, golfer, coCaddie, holeIdx);
+
+      activeStageContext = {
+        mode: 'flight',
+        camera: scenario.camera,
+        terrain: hole.terrain,
+        action: scenario.action,
+        animTimer: 0,
+        characters: stageChars,
+        ball: {
+          active: true,
+          isPutt: scenario.camera === 'green',
+          startX: 175,
+          startY: 245,
+          endX: scenario.camera === 'green' ? 255 : 275,
+          endY: scenario.camera === 'green' ? 215 : 195,
+          arcHeight: scenario.camera === 'green' ? 0 : 85,
+          curveX: -12,
+          progress: 0,
+          resultType: hole.terrain
+        }
+      };
+
+      const activeNpcId = scenario.speakerCharId || golfer.id;
+      const activeProfileKey = scenario.speakerProfileKey || golfer.id;
+      const activeEmotion = scenario.speakerEmotion || (flight.satisfaction >= 72 ? 'cheerful' : flight.satisfaction < 45 ? 'annoyed' : 'polite');
+
+      document.getElementById('dlg-avatar').textContent = scenario.speakerAvatar || golfer.avatar;
+      document.getElementById('dlg-speaker').textContent = scenario.speakerTitle || `${golfer.name} (${golfer.archetype})`;
+      document.getElementById('dlg-tag').textContent = `นิสัย: ${golfer.personality}`;
+      document.getElementById('dlg-mood').textContent = `${EMOTION_MODIFIERS[activeEmotion].label} (${flight.satisfaction}%)`;
+      document.getElementById('dlg-text').textContent = scenario.prompt;
+      applySubtitleVisibility();
+
+      // Speak the NPC's voiced dialogue line with synchronized lip-sync
+      SpeechState.lastDialoguePayload = {
+        speakerId: activeNpcId,
+        profileKey: activeProfileKey,
+        text: scenario.spokenLine || scenario.prompt,
+        emotion: activeEmotion
+      };
+      VoiceManager.speak(SpeechState.lastDialoguePayload);
+
+      const choicesEl = document.getElementById('dlg-choices');
+      choicesEl.innerHTML = scenario.choices.map((ch, idx) => `
+        <button onclick="resolveHoleChoice(${holeIdx}, ${idx})"
+          class="btn-game w-full text-left px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-500/20 border border-emerald-400/40 text-xs font-semibold text-white">
+          ▸ ${ch.text}
+        </button>
+      `).join('');
+
+      window._currentFlight = flight;
+      window._currentScenario = scenario;
+      saveGame();
+    }
+
+    function buildHoleScenario(hole, golfer, coCaddie, holeIdx) {
+      // Every 3rd hole features a putting green read; others feature approach, hazards, or NPC caddie group interaction
+      if (holeIdx % 3 === 2) {
+        const spoken = `พัตต์ระยะ 14 ฟุต กรีนลาด${hole.slope} แคดดี้ช่วยอ่านไลน์ให้หน่อย!`;
+        return {
+          camera: 'green',
+          action: 'read_green',
+          speakerCharId: golfer.id,
+          speakerProfileKey: golfer.id,
+          speakerEmotion: flightSatisfactionToEmotion(golfer),
+          spokenLine: spoken,
+          prompt: `[หลุม ${hole.num} บนกรีน] ${golfer.name}: "${spoken}"`,
+          choices: [
+            {
+              text: `เผื่อซ้ายตามความลาด (${hole.slope}) และคุมน้ำหนักพัตต์ให้พอดีครับ/ค่ะ`,
+              skill: 'green', exp: 16, satDelta: 9, relDelta: 5,
+              npcReply: `ไลน์แม่นมาก! ลูกกลิ้งลงกลางหลุมพอดีเลย ขอบใจนะ!`,
+              npcReplyEmotion: 'excited',
+              feedback: `ลูกกลิ้งโค้งลงหลุมสวย! ${golfer.name} ยกนิ้วชื่นชมความแม่นยำของคุณ`
+            },
+            {
+              text: `เช็ดลูกกอล์ฟให้สะอาดและตั้งเส้นเล็งบนลูกให้ตรงเป้าครับ/ค่ะ`,
+              skill: 'bag', exp: 12, satDelta: 6, relDelta: 3,
+              npcReply: `เยี่ยมมาก เส้นเล็งชัดแบบนี้พัตต์มั่นใจขึ้นเยอะเลย`,
+              npcReplyEmotion: 'cheerful',
+              feedback: `${golfer.name} พัตต์เซฟพาร์ได้สำเร็จ ขอบคุณที่คุณดูแลรายละเอียด`
+            },
+            {
+              text: `เล็งตรงกลางธงได้เลยครับ/ค่ะ ไม่ต้องเผื่อไลน์`,
+              skill: 'observe', exp: 6, satDelta: -4, relDelta: -2,
+              npcReply: `อ้าว ลูกไหลหลุดไลน์ไปไกลเลยนะเนี่ย`,
+              npcReplyEmotion: 'annoyed',
+              feedback: `ลูกไหลหลุดไลน์ไปไกล ${golfer.name} ทำหน้าเสียดาย`
+            }
+          ]
+        };
+      }
+
+      if (holeIdx % 4 === 1 && coCaddie) {
+        // Group Flight Caddie-to-Caddie Personality Event with Co-Caddie's unique voice!
+        if (coCaddie.personality === 'เอาเปรียบ') {
+          const spoken = `นี่เธอ ช่วยวิ่งไปซ่อมรอยไดวอทกับเกลี่ยทรายแทนพี่หน่อยสิ พี่เมื่อยขาแล้ว`;
+          return {
+            camera: 'closeup',
+            action: 'talking',
+            speakerCharId: coCaddie.id,
+            speakerProfileKey: coCaddie.id,
+            speakerAvatar: coCaddie.avatar,
+            speakerTitle: `${coCaddie.name} (แคดดี้ #${coCaddie.num})`,
+            speakerEmotion: 'tired',
+            spokenLine: spoken,
+            prompt: `[เหตุการณ์ในก๊วน] แคดดี้ ${coCaddie.name} (#${coCaddie.num} • นิสัยเอาเปรียบ): "${spoken}"`,
+            choices: [
+              {
+                text: `ขอโทษครับ/ค่ะ ผมต้องคอยดูระยะให้${golfer.name}ก่อน`,
+                skill: 'comm', exp: 14, satDelta: 5, relDelta: 3, npcRelDelta: -4,
+                npcReply: `ชิ! แค่นี้ก็ช่วยกันไม่ได้ เดี๋ยวรู้กัน!`,
+                npcReplyEmotion: 'annoyed',
+                feedback: `คุณรักษาหน้าที่หลักได้ดี ${golfer.name} พอใจที่คุณไม่ทิ้งลูกค้า`
+              },
+              {
+                text: `ได้ครับ/ค่ะ เดี๋ยวผมช่วยเกลี่ยทรายให้ไวๆ ก๊วนจะได้เดินต่อทัน`,
+                skill: 'bag', exp: 15, satDelta: 3, relDelta: 2, npcRelDelta: 6,
+                npcReply: `ขอบใจจ้า ทำงานคล่องแบบนี้ค่อยน่าคบหน่อย`,
+                npcReplyEmotion: 'laughing',
+                feedback: `ก๊วนเดินเกมได้ลื่นไหล ${coCaddie.name} ยอมรับน้ำใจของคุณ`
+              }
+            ]
+          };
+        } else {
+          const spoken = `หลุม ${hole.num} ลมข้างบนแรงกว่าข้างล่างนะ ระวังลูกปลิว!`;
+          return {
+            camera: 'wide',
+            action: 'point_wind',
+            speakerCharId: coCaddie.id,
+            speakerProfileKey: coCaddie.id,
+            speakerAvatar: coCaddie.avatar,
+            speakerTitle: `${coCaddie.name} (แคดดี้ #${coCaddie.num})`,
+            speakerEmotion: 'cheerful',
+            spokenLine: spoken,
+            prompt: `[ร่วมงานในก๊วน] แคดดี้ ${coCaddie.name} (#${coCaddie.num} • ${coCaddie.personality}): "${spoken}"`,
+            choices: [
+              {
+                text: `ขอบคุณมากครับ/ค่ะ เดี๋ยวผมเผื่อเหล็กสู้ลมให้${golfer.name}เลย`,
+                skill: 'yardage', exp: 16, satDelta: 8, relDelta: 4, npcRelDelta: 5,
+                npcReply: `สู้ๆ นะ ก๊วนเราทำสกอร์ดีแน่นอน!`,
+                npcReplyEmotion: 'cheerful',
+                feedback: `การร่วมมือของแคดดี้ในก๊วนช่วยให้ ${golfer.name} ตีออนกรีนอย่างสวยงาม!`
+              },
+              {
+                text: `บรรยากาศหลุมนี้ดีจริงๆ เดินเล่นสบายเลยครับ/ค่ะ`,
+                skill: 'comm', exp: 13, satDelta: 6, relDelta: 5, npcRelDelta: 3,
+                npcReply: `ฮ่าๆ จริงด้วย อากาศกำลังดีเลย`,
+                npcReplyEmotion: 'laughing',
+                feedback: `บรรยากาศในก๊วนสนุกสนานเป็นกันเอง`
+              }
+            ]
+          };
+        }
+      }
+
+      // Standard Tactical Approach / Hazard Hole
+      const spoken = `ระยะเหลือ 145 หลา ลมประมาณ ${state.weather.wind} กิโลเมตรต่อชั่วโมง ใช้เหล็กเบอร์ไหนดีแคดดี้?`;
+      return {
+        camera: 'fairway',
+        action: 'point_wind',
+        speakerCharId: golfer.id,
+        speakerProfileKey: golfer.id,
+        speakerEmotion: flightSatisfactionToEmotion(golfer),
+        spokenLine: spoken,
+        prompt: `[หลุม ${hole.num} • ${hole.desc}] ${golfer.name}: "${spoken}"`,
+        choices: [
+          {
+            text: `เผื่อลม ${state.weather.wind} กม./ชม. ใช้เหล็กที่เช็ดสะอาดแล้วตัวนี้เลยครับ/ค่ะ`,
+            skill: 'yardage', exp: 15, satDelta: 8, relDelta: 4,
+            npcReply: `ระยะเป๊ะมาก! ตกกลางกรีนสวยงามเลย!`,
+            npcReplyEmotion: 'excited',
+            feedback: `ลูกพุ่งแหวกลมตกกลางกรีน! ${golfer.name} ประทับใจมาก`
+          },
+          {
+            text: `รับน้ำเย็นกับผ้าเย็นให้สดชื่นก่อนสวิงนะครับ/คะ ลมกำลังพัดขวาง`,
+            skill: 'comm', exp: 13, satDelta: 7, relDelta: 4,
+            npcReply: `ขอบใจมาก กำลังกระหายน้ำอยู่พอดีเลย`,
+            npcReplyEmotion: 'cheerful',
+            feedback: `${golfer.name} รู้สึกสดชื่นและตีช็อตนี้ได้อย่างมั่นใจ`
+          },
+          {
+            text: `หยิบเหล็กเบอร์เดิมตีเต็มแรงได้เลยครับ/ค่ะ`,
+            skill: 'observe', exp: 6, satDelta: -3, relDelta: -1,
+            npcReply: `ลมตีลูกปลิวตกขอบกรีนจนได้ คราวหน้าดูลมให้ดีหน่อยนะ`,
+            npcReplyEmotion: 'annoyed',
+            feedback: `ลูกปลิวตามลมตกขอบกรีน ${golfer.name} บ่นเบาๆ เรื่องลม`
+          }
+        ]
+      };
+    }
+
+    function flightSatisfactionToEmotion(golfer) {
+      if (golfer.personality === 'เจ้าอารมณ์') return 'annoyed';
+      if (golfer.personality === 'ใจดี' || golfer.personality === 'เป็นกันเอง') return 'cheerful';
+      return 'polite';
+    }
+
+    function resolveHoleChoice(holeIdx, choiceIdx) {
+      const flight = window._currentFlight;
+      const scenario = window._currentScenario;
+      const choice = scenario.choices[choiceIdx];
+      const golfer = flight.assignedGolfer;
+
+      // Lock choices while Player speaks their chosen line, then NPC responds!
+      document.querySelectorAll('#dlg-choices button').forEach(b => b.disabled = true);
+
+      const skillBonus = Math.floor((state.skills[choice.skill] || 10) / 25);
+      flight.satisfaction = Math.max(10, Math.min(100, flight.satisfaction + choice.satDelta + skillBonus));
+      golfer.relation = Math.max(-50, Math.min(100, golfer.relation + choice.relDelta));
+
+      if (choice.npcRelDelta && flight.coCaddies[0]) {
+        const co = state.npcCaddies.find(c => c.id === flight.coCaddies[0].id);
+        if (co) co.relation = Math.max(-50, Math.min(100, co.relation + choice.npcRelDelta));
+      }
+
+      const expGained = grantExp(choice.exp, `hole_${holeIdx}_${choiceIdx}`, choice.skill);
+      const playerEmotion = state.survival.energy < 25 ? 'tired' : 'polite';
+
+      document.getElementById('dlg-speaker').textContent = `${state.player.name} (คุณ)`;
+      document.getElementById('dlg-text').textContent = `"${choice.text}"`;
+
+      // 1) Player Character speaks their selected answer first
+      VoiceManager.speak({
+        speakerId: 'player',
+        profileKey: getPlayerVoiceProfileKey(),
+        text: choice.text,
+        emotion: playerEmotion,
+        onEnd: () => {
+          SoundFX.play(choice.satDelta > 0 ? 'swing' : 'click');
+          const responderId = scenario.speakerCharId || golfer.id;
+          const responderProfile = scenario.speakerProfileKey || golfer.id;
+          const replyText = choice.npcReply || choice.feedback;
+          const replyEmo = choice.npcReplyEmotion || (choice.satDelta > 0 ? 'cheerful' : 'annoyed');
+
+          document.getElementById('dlg-speaker').textContent = scenario.speakerTitle || golfer.name;
+          document.getElementById('dlg-text').textContent = `"${replyText}"`;
+          showToast(`${choice.feedback} (+${expGained} EXP)`);
+
+          // 2) Responding NPC speaks back without overlap, then advances hole
+          VoiceManager.speak({
+            speakerId: responderId,
+            profileKey: responderProfile,
+            text: replyText,
+            emotion: replyEmo,
+            onEnd: () => {
+              const nextHole = holeIdx + 3;
+              if (nextHole < HOLES_18.length) {
+                playHoleInFlight(flight, nextHole);
+              } else if (holeIdx !== 17) {
+                playHoleInFlight(flight, 17);
+              } else {
+                finishGolfFlight(flight, false);
+              }
+            }
+          });
+        }
+      });
+    }
+      ];
+
+      if (coCaddie) {
+        stageChars.push({
+          x: 255, y: 245, scale: 0.94, isPlayer: false, label: `${coCaddie.name} (#${coCaddie.num})`,
+          pose: 'walking', mood: 'happy', talking: false, hasBag: true,
+          appearance: { gender: 'female', skin: '#D99B72', hairColor: '#451a03', hair: 2, build: 'slim', role: 'caddie' }
+        });
+      }
+
+      // Dynamic Scenario & Choices per Hole (Varied tactical & interpersonal situations)
+      const scenario = buildHoleScenario(hole, golfer, coCaddie, holeIdx);
+
+      activeStageContext = {
+        mode: 'flight',
+        camera: scenario.camera,
+        terrain: hole.terrain,
+        action: scenario.action,
+        animTimer: 0,
+        characters: stageChars,
+        ball: {
+          active: true,
+          isPutt: scenario.camera === 'green',
+          startX: 175,
+          startY: 245,
+          endX: scenario.camera === 'green' ? 255 : 275,
+          endY: scenario.camera === 'green' ? 215 : 195,
+          arcHeight: scenario.camera === 'green' ? 0 : 85,
+          curveX: -12,
+          progress: 0,
+          resultType: hole.terrain
+        }
+      };
+
+      document.getElementById('dlg-avatar').textContent = golfer.avatar;
+      document.getElementById('dlg-speaker').textContent = `${golfer.name} (${golfer.archetype})`;
+      document.getElementById('dlg-tag').textContent = `นิสัย: ${golfer.personality}`;
+      document.getElementById('dlg-mood').textContent = `ความพอใจ ${flight.satisfaction}%`;
+      document.getElementById('dlg-text').textContent = scenario.prompt;
+
+      const choicesEl = document.getElementById('dlg-choices');
+      choicesEl.innerHTML = scenario.choices.map((ch, idx) => `
+        <button onclick="resolveHoleChoice(${holeIdx}, ${idx})"
+          class="btn-game w-full text-left px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-emerald-500/20 border border-emerald-400/40 text-xs font-semibold text-white">
+          ▸ ${ch.text}
+        </button>
+      `).join('');
+
+      window._currentFlight = flight;
+      window._currentScenario = scenario;
+      saveGame();
+    }
+
+    function buildHoleScenario(hole, golfer, coCaddie, holeIdx) {
+      // Every 3rd hole features a putting green read; others feature approach, hazards, or NPC caddie group interaction
+      if (holeIdx % 3 === 2) {
+        return {
+          camera: 'green',
+          action: 'read_green',
+          prompt: `[หลุม ${hole.num} บนกรีน] ${golfer.name}: "พัตต์ระยะ 14 ฟุต กรีนลาด${hole.slope} แคดดี้ช่วยอ่านไลน์ให้หน่อย!"`,
+          choices: [
+            {
+              text: `อ่านไลน์ละเอียด: เผื่อตามความลาด (${hole.slope}) และบอกน้ำหนักพัตต์`,
+              skill: 'green', exp: 16, satDelta: 9, relDelta: 5,
+              feedback: `ลูกกลิ้งโค้งลงหลุมสวย! ${golfer.name} ยกนิ้วชื่นชมความแม่นยำของคุณ`
+            },
+            {
+              text: `เช็ดลูกกอล์ฟให้สะอาด ตั้งเส้นเล็งบนลูกให้ตรงเป้า`,
+              skill: 'bag', exp: 12, satDelta: 6, relDelta: 3,
+              feedback: `${golfer.name} พัตต์เซฟพาร์ได้สำเร็จ ขอบคุณที่คุณดูแลรายละเอียด`
+            },
+            {
+              text: `ตอบสั้นๆ ว่า "เล็งตรงธงได้เลยครับ/ค่ะ"`,
+              skill: 'observe', exp: 6, satDelta: -4, relDelta: -2,
+              feedback: `ลูกไหลหลุดไลน์ไปไกล ${golfer.name} ทำหน้าเสียดาย`
+            }
+          ]
+        };
+      }
+
+      if (holeIdx % 4 === 1 && coCaddie) {
+        // Group Flight Caddie-to-Caddie Personality Event!
+        if (coCaddie.personality === 'เอาเปรียบ') {
+          return {
+            camera: 'closeup',
+            action: 'talking',
+            prompt: `[เหตุการณ์ในก๊วน] แคดดี้ ${coCaddie.name} (#${coCaddie.num} • นิสัยเอาเปรียบ): "นี่เธอ ช่วยวิ่งไปซ่อมรอยไดวอทกับเกลี่ยทรายแทนพี่หน่อยสิ พี่เมื่อยขาแล้ว"`,
+            choices: [
+              {
+                text: `ปฏิเสธอย่างสุภาพ: "ขอโทษครับ/ค่ะ ผมต้องคอยดูระยะให้${golfer.name}ก่อน"`,
+                skill: 'comm', exp: 14, satDelta: 5, relDelta: 3, npcRelDelta: -4,
+                feedback: `คุณรักษาหน้าที่หลักได้ดี ${golfer.name} พอใจที่คุณไม่ทิ้งลูกค้า`
+              },
+              {
+                text: `ช่วยเกลี่ยทรายให้อย่างรวดเร็วเพื่อรักษาความเร็วของก๊วน`,
+                skill: 'bag', exp: 15, satDelta: 3, relDelta: 2, npcRelDelta: 6,
+                feedback: `ก๊วนเดินเกมได้ลื่นไหล ${coCaddie.name} ยอมรับน้ำใจของคุณ`
+              }
+            ]
+          };
+        } else {
+          return {
+            camera: 'wide',
+            action: 'point_wind',
+            prompt: `[ร่วมงานในก๊วน] แคดดี้ ${coCaddie.name} (#${coCaddie.num} • ${coCaddie.personality}): "หลุม ${hole.num} (${hole.desc}) ลมข้างบนแรงกว่าข้างล่างนะ ระวังลูกปลิว!"`,
+            choices: [
+              {
+                text: `ขอบคุณ ${coCaddie.name} และนำข้อมูลลมมาคำนวณระยะให้ ${golfer.name}`,
+                skill: 'yardage', exp: 16, satDelta: 8, relDelta: 4, npcRelDelta: 5,
+                feedback: `การร่วมมือของแคดดี้ในก๊วนช่วยให้ ${golfer.name} ตีออนกรีนอย่างสวยงาม!`
+              },
+              {
+                text: `ชวน ${golfer.name} คุยผ่อนคลายระหว่างเดินไปที่ลูก`,
+                skill: 'comm', exp: 13, satDelta: 6, relDelta: 5, npcRelDelta: 3,
+                feedback: `บรรยากาศในก๊วนสนุกสนานเป็นกันเอง`
+              }
+            ]
+          };
+        }
+      }
+
+      // Standard Tactical Approach / Hazard Hole
+      return {
+        camera: 'fairway',
+        action: 'point_wind',
+        prompt: `[หลุม ${hole.num} • ${hole.desc}] ระยะเหลือ 145 หลา สภาพอากาศ${state.weather.name} ${golfer.name} หันมาขอความเห็นเรื่องไม้กอล์ฟ`,
+        choices: [
+          {
+            text: `ประเมินระยะบวกลม (${state.weather.wind} กม./ชม.) และยื่นเหล็กที่เช็ดสะอาดแล้ว`,
+            skill: 'yardage', exp: 15, satDelta: 8, relDelta: 4,
+            feedback: `ลูกพุ่งแหวกลมตกกลางกรีน! ${golfer.name} ประทับใจมาก`
+          },
+          {
+            text: `คอยเสิร์ฟน้ำเย็น ผ้าเย็น และถือร่มบังแดด/ฝนให้ก่อนสวิง`,
+            skill: 'comm', exp: 13, satDelta: 7, relDelta: 4,
+            feedback: `${golfer.name} รู้สึกสดชื่นและตีช็อตนี้ได้อย่างมั่นใจ`
+          },
+          {
+            text: `รีบยื่นไม้ให้โดยไม่ได้เช็กทิศทางลม`,
+            skill: 'observe', exp: 6, satDelta: -3, relDelta: -1,
+            feedback: `ลูกปลิวตามลมตกขอบกรีน ${golfer.name} บ่นเบาๆ เรื่องลม`
+          }
+        ]
+      };
+    }
+
+    function resolveHoleChoice(holeIdx, choiceIdx) {
+      const flight = window._currentFlight;
+      const scenario = window._currentScenario;
+      const choice = scenario.choices[choiceIdx];
+      const golfer = flight.assignedGolfer;
+
+      SoundFX.play(choice.satDelta > 0 ? 'swing' : 'click');
+
+      // Skill check bonus
+      const skillBonus = Math.floor((state.skills[choice.skill] || 10) / 25);
+      flight.satisfaction = Math.max(10, Math.min(100, flight.satisfaction + choice.satDelta + skillBonus));
+      golfer.relation = Math.max(-50, Math.min(100, golfer.relation + choice.relDelta));
+
+      if (choice.npcRelDelta && flight.coCaddies[0]) {
+        const co = state.npcCaddies.find(c => c.id === flight.coCaddies[0].id);
+        if (co) co.relation = Math.max(-50, Math.min(100, co.relation + choice.npcRelDelta));
+      }
+
+      const expGained = grantExp(choice.exp, `hole_${holeIdx}_${choiceIdx}`, choice.skill);
+      showToast(`${choice.feedback} (+${expGained} EXP)`);
+
+      // Jump 3 holes per step so 18-hole round plays briskly (~6 rich interactive scenes per round) while traversing all 18 holes
+      const nextHole = holeIdx + 3;
+      setTimeout(() => {
+        if (nextHole < HOLES_18.length) {
+          playHoleInFlight(flight, nextHole);
+        } else {
+          // Ensure Hole 18 Royal Grand Finale is always played as the closing hole!
+          if (holeIdx !== 17) {
+            playHoleInFlight(flight, 17);
+          } else {
+            finishGolfFlight(flight, false);
+          }
+        }
+      }, 320);
+    }
+
+    function finishGolfFlight(flight, abortedByCollapse) {
+      const golfer = flight.assignedGolfer;
+      golfer.roundsTogether += 1;
+      state.player.roundsCompleted += 1;
+      state.player.clientsServed += 1;
+
+      // Record persistent memory on the golfer
+      const memText = abortedByCollapse
+        ? `วันที่ ${state.day}: แคดดี้ #${state.player.number} เป็นลมระหว่างออกรอบด้วยกัน`
+        : `วันที่ ${state.day}: ออกรอบ 18 หลุมด้วยกัน (ความพึงพอใจ ${flight.satisfaction}%)`;
+      golfer.memories.unshift(memText);
+      if (golfer.memories.length > 5) golfer.memories.pop();
+
+      // Calculate Tip (Minimum 300 THB when tipped, uncapped ceiling, or 0 if very dissatisfied)
+      let tipEarned = 0;
+      if (!abortedByCollapse && flight.satisfaction >= 42) {
+        const skillFactor = 1 + (state.player.level * 0.015) + (golfer.relation * 0.008);
+        const satFactor = flight.satisfaction / 65;
+        const rawTip = Math.round(golfer.tipBase * satFactor * skillFactor);
+        tipEarned = Math.max(300, rawTip);
+      }
+
+      if (tipEarned > 0) {
+        state.player.wallet += tipEarned;
+        state.player.totalTips += tipEarned;
+        SoundFX.play('coin');
+      }
+
+      // Check Regular Client (นายประจำ) Promotion
+      let becameRegular = false;
+      if (!golfer.isRegular && golfer.relation >= 28 && flight.satisfaction >= 75) {
+        golfer.isRegular = true;
+        becameRegular = true;
+        state.messages.unshift({
+          id: `reg_${golfer.id}_${Date.now()}`,
+          from: `${golfer.name} (นายประจำใหม่!)`,
+          time: `วันที่ ${state.day} • ${formatTime(state.timeMinutes)}`,
+          text: `วันนี้ดูแลดีมากเลย! พี่บันทึกเบอร์แคดดี้ #${String(state.player.number).padStart(3, '0')} ไว้แล้ว รอบหน้าพี่จะจองตัวตรงนะ!`,
+          unread: true,
+          canReply: true,
+          golferId: golfer.id
+        });
+      }
+
+      // Grant round completion EXP
+      const roundExp = grantExp(abortedByCollapse ? 10 : 45, `round_done_${state.day}_${state.queue.roundsToday}`, 'comm');
+
+      const closingSpoken = tipEarned > 0
+        ? `วันนี้ดูแลดีมากเลย นี่ทิปพิเศษ ${tipEarned} บาทสำหรับแคดดี้มืออาชีพนะ!`
+        : `จบรอบแล้ว ขอบใจที่ช่วยเดินดูแลตลอด 18 หลุมนะ`;
+
+      // Show Post-Round Summary Overlay before returning to Hub
+      document.getElementById('stage-title').textContent = 'สรุปผลหลังจบ 18 หลุม';
+      document.getElementById('dlg-avatar').textContent = tipEarned > 0 ? '💰' : '😓';
+      document.getElementById('dlg-speaker').textContent = `${golfer.name} • จบรอบที่ ${state.queue.roundsToday}`;
+      document.getElementById('dlg-tag').textContent = becameRegular ? '⭐ เลื่อนเป็นนายประจำ!' : 'จบการออกรอบ';
+      document.getElementById('dlg-mood').textContent = tipEarned > 0 ? `ทิป +฿${tipEarned}` : 'ไม่ได้รับทิป';
+      document.getElementById('dlg-text').textContent = tipEarned > 0
+        ? `ออกรอบครบ 18 หลุมเรียบร้อย! ${golfer.name} พึงพอใจ ${flight.satisfaction}% และมอบทิปให้คุณ ฿${tipEarned} (+${roundExp} EXP)${becameRegular ? ' พร้อมขอเป็นลูกค้าประจำของคุณ!' : ''}`
+        : `จบรอบด้วยความพึงพอใจ ${flight.satisfaction}% ครั้งนี้ไม่ได้รับทิป (+${roundExp} EXP) พยายามอ่านไลน์และดูแลสุขภาพให้ดีขึ้นนะ!`;
+
+      SpeechState.lastDialoguePayload = {
+        speakerId: golfer.id,
+        profileKey: golfer.id,
+        text: closingSpoken,
+        emotion: tipEarned > 0 ? 'cheerful' : 'tired'
+      };
+      VoiceManager.speak(SpeechState.lastDialoguePayload);
+
+      document.getElementById('dlg-choices').innerHTML = `
+        <button onclick="VoiceManager.stopAll(); returnToHubAfterRound()" class="btn-game w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-lime-400 text-slate-950 font-extrabold text-xs">
+          🏛️ กลับคลับเฮาส์ (ตรวจสอบเวลา & คิวรอบถัดไป)
+        </button>
+      `;
+      saveGame();
+    }
+
+    function returnToHubAfterRound() {
+      state.phase = 'hub';
+      // Allow multi-round queue entry if still before 14:30 and customers remain
+      if (state.timeMinutes < 14 * 60 + 30 && state.queue.customersLeftToday > 0) {
+        state.queue.playerStatus = 'waiting';
+        showToast('⏰ ยังมีเวลาเหลือ! ระบบนำคุณกลับเข้าคิวรอบถัดไปอัตโนมัติ');
+      } else {
+        state.queue.playerStatus = 'shift_ended';
+      }
+      openHubScreen();
+    }
+
+    // -------------------- SHOP & INVENTORY SYSTEM --------------------
+    function switchShopSubtab(sub) {
+      const btnShop = document.getElementById('subtab-btn-shop');
+      const btnInv = document.getElementById('subtab-btn-inv');
+      const listShop = document.getElementById('shop-list');
+      const listInv = document.getElementById('inventory-list');
+
+      if (sub === 'shop') {
+        btnShop.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950';
+        btnInv.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-300';
+        listShop.classList.remove('hidden');
+        listInv.classList.add('hidden');
+      } else {
+        btnInv.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950';
+        btnShop.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-300';
+        listInv.classList.remove('hidden');
+        listShop.classList.add('hidden');
+      }
+      renderShopAndInventory();
+    }
+
+    function renderShopAndInventory() {
+      // Update total inventory badge
+      const totalQty = state.inventory.reduce((acc, it) => acc + it.qty, 0);
+      document.getElementById('inv-total-badge').textContent = totalQty;
+
+      // Render Shop List (Buying ONLY deducts money & adds to Inventory)
+      const shopEl = document.getElementById('shop-list');
+      shopEl.innerHTML = SHOP_ITEMS.map(item => {
+        const owned = state.inventory.find(i => i.id === item.id)?.qty || 0;
+        return `
+          <div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center text-2xl">${item.icon}</div>
+              <div>
+                <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                  <span>${item.name}</span>
+                  ${owned > 0 ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">ในกระเป๋า: ${owned}</span>` : ''}
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${item.desc}</div>
+              </div>
+            </div>
+            <button onclick="buyShopItem('${item.id}')" class="btn-game shrink-0 px-3 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">
+              ซื้อ ฿${item.price}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Render Inventory List (Category-specific action buttons: กิน / ดื่ม / ใช้)
+      const invEl = document.getElementById('inventory-list');
+      if (state.inventory.length === 0) {
+        invEl.innerHTML = `<div class="glass-panel rounded-2xl p-6 text-center text-xs text-slate-400">🎒 กระเป๋าสัมภาระว่างเปล่า<br/>ซื้ออาหาร น้ำดื่ม หรืออุปกรณ์จากร้านค้าสวัสดิการเพื่อเก็บไว้ใช้งาน</div>`;
+      } else {
+        invEl.innerHTML = state.inventory.map(slot => {
+          const meta = SHOP_ITEMS.find(s => s.id === slot.id);
+          if (!meta) return '';
+          const btnColor = meta.category === 'drink'
+            ? 'bg-sky-400 text-slate-950'
+            : meta.category === 'eat'
+              ? 'bg-amber-400 text-slate-950'
+              : 'bg-emerald-400 text-slate-950';
+          return `
+            <div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 rounded-2xl bg-slate-900 border border-emerald-500/30 flex items-center justify-center text-2xl relative">
+                  ${meta.icon}
+                  <span class="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 font-extrabold text-[10px]">x${slot.qty}</span>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-white">${meta.name}</div>
+                  <div class="text-[11px] text-emerald-300 mt-0.5">${meta.desc}</div>
+                </div>
+              </div>
+              <button onclick="useInventoryItem('${slot.id}')" class="btn-game shrink-0 px-3.5 py-2 rounded-xl ${btnColor} font-extrabold text-xs">
+                ${meta.actionLabel}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderModalInventory() {
+      const box = document.getElementById('modal-inv-items');
+      if (state.inventory.length === 0) {
+        box.innerHTML = `<div class="text-center text-xs text-slate-400 py-6">ไม่มีของในกระเป๋าขณะนี้</div>`;
+        return;
+      }
+      box.innerHTML = state.inventory.map(slot => {
+        const meta = SHOP_ITEMS.find(s => s.id === slot.id);
+        if (!meta) return '';
+        return `
+          <div class="bg-slate-800/90 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">${meta.icon}</span>
+              <div>
+                <div class="text-xs font-bold text-white">${meta.name} <span class="text-emerald-400">(x${slot.qty})</span></div>
+                <div class="text-[10px] text-slate-300">${meta.desc}</div>
+              </div>
+            </div>
+            <button onclick="useInventoryItem('${slot.id}'); renderModalInventory();" class="btn-game px-3 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-xs">
+              ${meta.actionLabel}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buyShopItem(itemId) {
+      const meta = SHOP_ITEMS.find(s => s.id === itemId);
+      if (!meta) return;
+      if (state.player.wallet < meta.price) {
+        showToast('❌ เงินในกระเป๋าไม่พอ!');
+        return;
+      }
+      // Strictly deduct money and add to Inventory WITHOUT consuming
+      state.player.wallet -= meta.price;
+      state.player.totalExpenses += meta.price;
+
+      const existing = state.inventory.find(i => i.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.inventory.push({ id: itemId, qty: 1 });
+      }
+
+      SoundFX.play('coin');
+      showToast(`🛍️ ซื้อ ${meta.name} เก็บเข้ากระเป๋าแล้ว (ยังไม่ถูกใช้งาน)`);
+      updateHubUI();
+      renderShopAndInventory();
+      saveGame();
+    }
+
+    function useInventoryItem(itemId) {
+      const idx = state.inventory.findIndex(i => i.id === itemId);
+      if (idx === -1) return;
+      const meta = SHOP_ITEMS.find(s => s.id === itemId);
+      if (!meta) return;
+
+      // Consume 1 unit & apply body stats
+      state.inventory[idx].qty -= 1;
+      if (state.inventory[idx].qty <= 0) {
+        state.inventory.splice(idx, 1);
+      }
+
+      const fx = meta.effects;
+      if (fx.health) state.survival.health = Math.min(100, Math.max(0, state.survival.health + fx.health));
+      if (fx.energy) state.survival.energy = Math.min(100, Math.max(0, state.survival.energy + fx.energy));
+      if (fx.hunger) state.survival.hunger = Math.min(100, Math.max(0, state.survival.hunger + fx.hunger));
+      if (fx.thirst) state.survival.thirst = Math.min(100, Math.max(0, state.survival.thirst + fx.thirst));
+      if (fx.heat) state.survival.heat = Math.min(100, Math.max(0, state.survival.heat + fx.heat));
+      if (fx.cold) state.survival.cold = Math.min(100, Math.max(0, state.survival.cold + fx.cold));
+
+      SoundFX.play('cup');
+      showToast(`✨ กด${meta.actionLabel} "${meta.name}" เรียบร้อย! (${meta.desc})`);
+      updateHubUI();
+      updateStageMiniStats();
+      renderShopAndInventory();
+      saveGame();
+    }
+
+    function redeemWelcomeCoupon() {
+      if (state.coupon.redeemed || state.coupon.expired) return;
+      state.coupon.redeemed = true;
+      state.player.wallet += state.coupon.amount;
+      SoundFX.play('coin');
+      showToast(`🎟️ แลกคูปอง ฿${state.coupon.amount} เข้ากระเป๋าสำเร็จ! เครดิตนี้ไม่มีวันหมดอายุ`);
+      updateHubUI();
+      saveGame();
+    }
+
+    // -------------------- CHARACTER INTERACTION & SMARTPHONE --------------------
+    function openNpcDialogue(type, id) {
+      if (type === 'golfer') {
+        const g = state.golfers.find(x => x.id === id);
+        if (!g) return;
+        document.getElementById('chat-modal-avatar').textContent = g.avatar;
+        document.getElementById('chat-modal-name').textContent = `${g.name} (${g.archetype})`;
+        document.getElementById('chat-modal-meta').textContent = `นิสัย: ${g.personality} • ความสนิท: ${g.relation} • ${g.isRegular ? '⭐ นายประจำ' : 'ลูกค้าทั่วไป'}`;
+        document.getElementById('chat-modal-memory').textContent = g.memories.length > 0
+          ? `🧠 ความทรงจำ: ${g.memories[0]}`
+          : `🧠 ยังไม่เคยออกรอบร่วมกันมาก่อน`;
+
+        const greeting = g.isSpecial
+          ? `สวัสดีครับพี่แคดดี้ วันนี้ผมมาซ้อมวงสวิงและเช็กทิศทางลมในสนามครับ`
+          : g.roundsTogether > 0
+            ? `อ้าว แคดดี้ #${String(state.player.number).padStart(3, '0')}! จำได้สิ คราวก่อนที่ออกรอบด้วยกันเล่นสนุกมาก วันนี้คิวเป็นไงบ้าง?`
+            : `สวัสดีแคดดี้มือใหม่ วันนี้สภาพกรีนที่สนามเป็นยังไงบ้าง?`;
+
+        document.getElementById('chat-modal-body').textContent = greeting;
+        SpeechState.lastModalPayload = {
+          speakerId: g.id,
+          profileKey: g.id,
+          text: greeting,
+          emotion: g.personality === 'เจ้าอารมณ์' ? 'annoyed' : 'cheerful'
+        };
+        VoiceManager.speak(SpeechState.lastModalPayload);
+
+        document.getElementById('chat-modal-options').innerHTML = `
+          <button onclick="handleNpcChatReply('golfer','${g.id}','pro')" class="btn-game w-full text-left px-3 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-emerald-200">
+            ▸ กรีนวันนี้สปีดกำลังดีครับ/ค่ะ ลมช่วงบ่ายพัดจากซ้ายไปขวาเล็กน้อย
+          </button>
+          <button onclick="handleNpcChatReply('golfer','${g.id}','care')" class="btn-game w-full text-left px-3 py-2.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-200">
+            ▸ ยินดีดูแลเต็มที่ครับ/ค่ะ ถ้าออกรอบวันไหนเรียกใช้บริการผมได้เลย
+          </button>
+        `;
+        openModal('modal-npc-chat');
+      } else {
+        const c = state.npcCaddies.find(x => x.id === id);
+        if (!c) return;
+        document.getElementById('chat-modal-avatar').textContent = c.avatar;
+        document.getElementById('chat-modal-name').textContent = `${c.name} (แคดดี้ #${String(c.num).padStart(3, '0')})`;
+        document.getElementById('chat-modal-meta').textContent = `นิสัย: ${c.personality} • รายได้สะสม ฿${c.earnings} • มิตรภาพ: ${c.relation}`;
+        document.getElementById('chat-modal-memory').textContent = `🧠 บันทึกตัวละคร: ${c.memories[0]}`;
+
+        const line = c.personality === 'ขี้แข่งขัน'
+          ? `เฮ้ #${String(state.player.number).padStart(3, '0')}! ยอดทิปถึงไหนแล้วล่ะ เงินรางวัล 30,000 บาทวันที่ 15 ฉันไม่ยอมยกให้ใครง่ายๆ หรอกนะ!`
+          : c.personality === 'ชอบนินทา'
+            ? `นี่เธอ รู้ยังว่าวันนี้มีก๊วนนักธุรกิจทิปหนักเข้ามาช่วงสาย ถ้าคิวตรงจังหวะนะรับทรัพย์เละ!`
+            : `สู้ๆ นะน้องใหม่! พักดื่มน้ำบ้างล่ะ แดดสนามช่วงบ่ายแรงเอาเรื่องเลย`;
+
+        document.getElementById('chat-modal-body').textContent = line;
+        SpeechState.lastModalPayload = {
+          speakerId: c.id,
+          profileKey: c.id,
+          text: line,
+          emotion: c.personality === 'ขี้แข่งขัน' ? 'excited' : c.personality === 'ชอบนินทา' ? 'laughing' : 'cheerful'
+        };
+        VoiceManager.speak(SpeechState.lastModalPayload);
+
+        document.getElementById('chat-modal-options').innerHTML = `
+          <button onclick="handleNpcChatReply('caddie','${c.id}','friendly')" class="btn-game w-full text-left px-3 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-emerald-200">
+            ▸ ขอบคุณสำหรับคำแนะนำครับ/ค่ะ ไว้แลกเปลี่ยนข้อมูลไลน์กรีนกันนะ
+          </button>
+          <button onclick="handleNpcChatReply('caddie','${c.id}','rival')" class="btn-game w-full text-left px-3 py-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-200">
+            ▸ ได้เลยครับ/ค่ะ แล้วเจอกันบนตารางอันดับวันที่ 15!
+          </button>
+        `;
+        openModal('modal-npc-chat');
+      }
+    }
+
+    function handleNpcChatReply(type, id, tone) {
+      const playerLine = tone === 'pro'
+        ? 'กรีนวันนี้สปีดกำลังดีครับ ลมช่วงบ่ายพัดจากซ้ายไปขวาเล็กน้อย'
+        : tone === 'care'
+          ? 'ยินดีดูแลเต็มที่ครับ ถ้าออกรอบวันไหนเรียกใช้บริการผมได้เลย'
+          : tone === 'friendly'
+            ? 'ขอบคุณสำหรับคำแนะนำครับ ไว้แลกเปลี่ยนข้อมูลไลน์กรีนกันนะ'
+            : 'ได้เลยครับ แล้วเจอกันบนตารางอันดับวันที่ 15!';
+
+      document.querySelectorAll('#chat-modal-options button').forEach(b => b.disabled = true);
+      document.getElementById('chat-modal-body').textContent = `${state.player.name}: "${playerLine}"`;
+
+      VoiceManager.speak({
+        speakerId: 'player',
+        profileKey: getPlayerVoiceProfileKey(),
+        text: playerLine,
+        emotion: 'cheerful',
+        onEnd: () => {
+          closeModal('modal-npc-chat');
+          state.timeMinutes += 10;
+          const exp = grantExp(12, `chat_${type}_${id}_${tone}`, 'comm');
+
+          if (type === 'golfer') {
+            const g = state.golfers.find(x => x.id === id);
+            if (g) {
+              g.relation += tone === 'pro' ? 6 : 5;
+              g.memories.unshift(`วันที่ ${state.day}: พูดคุยแลกเปลี่ยนข้อมูลสนามอย่างประทับใจ`);
+              if (!g.isRegular && g.relation >= 25) {
+                g.isRegular = true;
+                state.queue.directBookingGolferId = g.id;
+                showToast(`⭐ ${g.name} ประทับใจและขอจองตัวตรงกับคุณ!`);
+              } else {
+                showToast(`💬 คุยกับ ${g.name} สำเร็จ (+ความสนิท, +${exp} EXP)`);
+              }
+            }
+          } else {
+            const c = state.npcCaddies.find(x => x.id === id);
+            if (c) {
+              c.relation += tone === 'friendly' ? 6 : 2;
+              c.memories.unshift(`วันที่ ${state.day}: พูดคุยกันที่ห้องพักแคดดี้`);
+              showToast(`💬 คุยกับ ${c.name} สำเร็จ (+${exp} EXP)`);
+            }
+          }
+          updateHubUI();
+          saveGame();
+        }
+      });
+    }
+
+    function openLoungeChat() {
+      const randomNpc = state.npcCaddies[Math.floor(Math.random() * state.npcCaddies.length)];
+      openNpcDialogue('caddie', randomNpc.id);
+    }
+
+    function callRegularClient() {
+      const regulars = state.golfers.filter(g => g.isRegular);
+      if (regulars.length === 0) {
+        showToast('📞 คุณยังไม่มีนายประจำ ลองทำผลงานดีๆ ระหว่างออกรอบเพื่อสร้างลูกค้าประจำ!');
+        return;
+      }
+      const reg = regulars[Math.floor(Math.random() * regulars.length)];
+      const voiceLine = `ได้เลยแคดดี้เบอร์ ${String(state.player.number).padStart(3, '0')}! เดี๋ยวพี่ลงชื่อจองตัวตรงไว้ให้ ไปรับกระเป๋าข้ามคิวได้เลยนะ!`;
+      state.queue.directBookingGolferId = reg.id;
+      state.messages.unshift({
+        id: `call_${Date.now()}`,
+        from: `📞 สายโทรเข้า: ${reg.name}`,
+        time: `วันที่ ${state.day} • ${formatTime(state.timeMinutes)}`,
+        text: voiceLine,
+        unread: true,
+        canReply: false,
+        voiceProfileKey: reg.id,
+        voiceEmotion: 'cheerful'
+      });
+      VoiceManager.speak({
+        speakerId: reg.id,
+        profileKey: reg.id,
+        text: voiceLine,
+        emotion: 'cheerful'
+      });
+      showToast(`📲 ${reg.name} ตอบรับการจองตรงแล้ว! กลับไปที่แท็บ "คิว & สนาม" เพื่อรับงาน`);
+      updateHubUI();
+      saveGame();
+    }
+
+    function playMessageVoicemail(msgId) {
+      const msg = state.messages.find(m => m.id === msgId);
+      if (!msg) return;
+      VoiceManager.speak({
+        speakerId: msg.golferId || 'queue_master',
+        profileKey: msg.voiceProfileKey || msg.golferId || 'queue_master',
+        text: msg.text,
+        emotion: msg.voiceEmotion || 'polite'
+      });
+    }
+    }
+
+    function handleNpcChatReply(type, id, tone) {
+      closeModal('modal-npc-chat');
+      state.timeMinutes += 10;
+      const exp = grantExp(12, `chat_${type}_${id}_${tone}`, 'comm');
+
+      if (type === 'golfer') {
+        const g = state.golfers.find(x => x.id === id);
+        if (g) {
+          g.relation += tone === 'pro' ? 6 : 5;
+          g.memories.unshift(`วันที่ ${state.day}: พูดคุยแลกเปลี่ยนข้อมูลสนามอย่างประทับใจ`);
+          if (!g.isRegular && g.relation >= 25) {
+            g.isRegular = true;
+            state.queue.directBookingGolferId = g.id;
+            showToast(`⭐ ${g.name} ประทับใจและขอจองตัวตรงกับคุณ!`);
+          } else {
+            showToast(`💬 คุยกับ ${g.name} สำเร็จ (+ความสนิท, +${exp} EXP)`);
+          }
+        }
+      } else {
+        const c = state.npcCaddies.find(x => x.id === id);
+        if (c) {
+          c.relation += tone === 'friendly' ? 6 : 2;
+          c.memories.unshift(`วันที่ ${state.day}: พูดคุยกันที่ห้องพักแคดดี้`);
+          showToast(`💬 คุยกับ ${c.name} สำเร็จ (+${exp} EXP)`);
+        }
+      }
+      updateHubUI();
+      saveGame();
+    }
+
+    function openLoungeChat() {
+      const randomNpc = state.npcCaddies[Math.floor(Math.random() * state.npcCaddies.length)];
+      openNpcDialogue('caddie', randomNpc.id);
+    }
+
+    function callRegularClient() {
+      const regulars = state.golfers.filter(g => g.isRegular);
+      if (regulars.length === 0) {
+        showToast('📞 คุณยังไม่มีนายประจำ ลองทำผลงานดีๆ ระหว่างออกรอบเพื่อสร้างลูกค้าประจำ!');
+        return;
+      }
+      const reg = regulars[Math.floor(Math.random() * regulars.length)];
+      state.queue.directBookingGolferId = reg.id;
+      state.messages.unshift({
+        id: `call_${Date.now()}`,
+        from: `📞 สายโทรเข้า: ${reg.name}`,
+        time: `วันที่ ${state.day} • ${formatTime(state.timeMinutes)}`,
+        text: `ได้เลยแคดดี้ #${String(state.player.number).padStart(3, '0')}! เดี๋ยวพี่ลงชื่อจองตัวตรงไว้ให้ ไปรับกระเป๋าข้ามคิวได้เลย!`,
+        unread: true,
+        canReply: false
+      });
+      SoundFX.play('coin');
+      showToast(`📲 ${reg.name} ตอบรับการจองตรงแล้ว! กลับไปที่แท็บ "คิว & สนาม" เพื่อรับงาน`);
+      updateHubUI();
+      saveGame();
+    }
+
+    function checkCourseNotices() {
+      showToast(`📣 คิวปัจจุบัน #${String(state.queue.currentNum).padStart(3, '0')} • สภาพอากาศ ${state.weather.name}`);
+    }
+
+    // -------------------- FACILITIES & END OF DAY --------------------
+    function restAtLounge() {
+      state.timeMinutes += 30;
+      state.survival.energy = Math.min(100, state.survival.energy + 22);
+      state.survival.heat = Math.max(0, state.survival.heat - 15);
+      state.survival.cold = Math.max(0, state.survival.cold - 10);
+      showToast('🛋️ พักผ่อนในห้องแคดดี้ 30 นาที (+พลังงาน, -ความร้อน)');
+      updateHubUI();
+      saveGame();
+    }
+
+    function visitFirstAid() {
+      if (state.player.wallet < 150) {
+        showToast('❌ เงินไม่พอค่ารักษาพยาบาล (ต้องการ ฿150)');
+        return;
+      }
+      state.player.wallet -= 150;
+      state.player.totalExpenses += 150;
+      state.survival.health = Math.min(100, state.survival.health + 45);
+      state.survival.energy = Math.min(100, state.survival.energy + 20);
+      state.survival.heat = 15;
+      state.survival.cold = 10;
+      SoundFX.play('cup');
+      showToast('🏥 เข้ารับการรักษาที่ห้องพยาบาลสนาม (+45 สุขภาพ, จ่าย ฿150)');
+      updateHubUI();
+      saveGame();
+    }
+
+    function endCurrentDay() {
+      // End-of-day NPC catch-up earnings simulation
+      state.npcCaddies.forEach(npc => {
+        if (Math.random() < 0.55) {
+          npc.earnings += 300 + Math.floor(Math.random() * 250);
+        }
+      });
+
+      // Overnight recovery
+      state.survival.energy = Math.min(100, state.survival.energy + 45);
+      state.survival.health = Math.min(100, state.survival.health + 10);
+      state.survival.heat = 15;
+      state.survival.cold = 10;
+      state.survival.hunger = Math.max(50, state.survival.hunger - 15);
+      state.survival.thirst = Math.max(50, state.survival.thirst - 15);
+
+      if (state.day >= 15) {
+        state.phase = 'finale';
+        saveGame();
+        openFinaleScreen();
+        return;
+      }
+
+      setupNewDay(state.day + 1);
+      SoundFX.play('coin');
+      showToast(`🌅 เริ่มต้นวันที่ ${state.day}/15! คิวเปิดที่เบอร์ #${String(state.queue.startNum).padStart(3, '0')}`);
+      updateHubUI();
+      saveGame();
+    }
+
+    // -------------------- UI RENDERING & TAB SWITCHING --------------------
+    function switchHubTab(tabName) {
+      ['queue', 'shop', 'social', 'phone', 'rank'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.className = 'py-1.5 rounded-xl text-slate-400 flex flex-col items-center relative';
+      });
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      document.getElementById(`nav-${tabName}`).className = 'py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 flex flex-col items-center relative';
+
+      if (tabName === 'phone') {
+        state.messages.forEach(m => m.unread = false);
+      }
+      updateHubUI();
+    }
+
+    function updateStageMiniStats() {
+      if (!state) return;
+      document.getElementById('st-energy').textContent = Math.round(state.survival.energy);
+      document.getElementById('st-thirst').textContent = Math.round(state.survival.thirst);
+      document.getElementById('st-hunger').textContent = Math.round(state.survival.hunger);
+      document.getElementById('st-heat').textContent = Math.round(state.survival.heat);
+    }
+
+    function updateHubUI() {
+      if (!state) return;
+      // Top HUD
+      document.getElementById('hud-day').textContent = state.day;
+      document.getElementById('hud-name').textContent = state.player.name;
+      document.getElementById('hud-number').textContent = String(state.player.number).padStart(3, '0');
+      document.getElementById('hud-level').textContent = state.player.level;
+      document.getElementById('hud-time').textContent = formatTime(state.timeMinutes);
+      document.getElementById('hud-weather').textContent = `${state.weather.icon} ${state.weather.name}`;
+      document.getElementById('hud-wallet').textContent = state.player.wallet.toLocaleString();
+      document.getElementById('hud-total-tips').textContent = state.player.totalTips.toLocaleString();
+
+      // EXP Bar
+      const reqExp = getExpRequiredForLevel(state.player.level);
+      document.getElementById('hud-rank-title').textContent = getLevelTitle(state.player.level);
+      document.getElementById('hud-exp').textContent = state.player.exp;
+      document.getElementById('hud-exp-next').textContent = reqExp;
+      document.getElementById('hud-exp-bar').style.width = `${Math.min(100, (state.player.exp / reqExp) * 100)}%`;
+
+      // Survival Bars
+      const sv = state.survival;
+      ['health', 'energy', 'hunger', 'thirst', 'heat'].forEach(k => {
+        const val = Math.round(sv[k]);
+        document.getElementById(`bar-txt-${k}`).textContent = val;
+        document.getElementById(`bar-${k}`).style.width = `${val}%`;
+      });
+
+      // Welcome Coupon Banner
+      const cBanner = document.getElementById('coupon-banner');
+      if (state.coupon.redeemed || state.coupon.expired) {
+        cBanner.classList.add('hidden');
+      } else {
+        cBanner.classList.remove('hidden');
+        document.getElementById('coupon-days-left').textContent = Math.max(1, state.coupon.expiresAfterDay - state.day + 1);
+      }
+
+      // Direct Booking Card
+      const dbCard = document.getElementById('direct-booking-card');
+      if (state.queue.directBookingGolferId) {
+        const g = state.golfers.find(x => x.id === state.queue.directBookingGolferId);
+        if (g) {
+          dbCard.classList.remove('hidden');
+          document.getElementById('direct-booking-desc').textContent = `${g.name} (${g.archetype}) จองตัวคุณออกรอบทันที!`;
+        }
+      } else {
+        dbCard.classList.add('hidden');
+      }
+
+      // Queue Dashboard
+      document.getElementById('q-start-num').textContent = String(state.queue.startNum).padStart(3, '0');
+      document.getElementById('q-daily-demand').textContent = state.queue.dailyDemand;
+      document.getElementById('q-current-num').textContent = String(state.queue.currentNum).padStart(3, '0');
+      const ahead = getNumbersAhead();
+      document.getElementById('q-ahead-count').textContent = ahead;
+      document.getElementById('q-est-wait').textContent = ahead === 0 ? 'ถึงคิวแล้ว!' : `~${Math.max(3, Math.round(ahead * 0.7))} นาที`;
+
+      const statusMap = {
+        waiting: 'กำลังต่อคิวอัตโนมัติ',
+        passed_wait: 'พักคิว (รอวนรอบ)',
+        working: 'กำลังออกรอบ',
+        off_today: 'ลางานพักผ่อน',
+        shift_ended: 'จบกะงานวันนี้แล้ว'
+      };
+      document.getElementById('q-status-pill').textContent = statusMap[state.queue.playerStatus] || 'พร้อมทำงาน';
+
+      const btnFast = document.getElementById('btn-fast-queue');
+      const btnRejoin = document.getElementById('btn-rejoin-queue');
+      if (state.queue.playerStatus === 'shift_ended' && state.timeMinutes < 14 * 60 + 30 && state.queue.customersLeftToday > 0) {
+        btnFast.classList.add('hidden');
+        btnRejoin.classList.remove('hidden');
+      } else {
+        btnFast.classList.remove('hidden');
+        btnRejoin.classList.add('hidden');
+      }
+
+      document.getElementById('quota-pass').textContent = state.quotas.passRemaining;
+      document.getElementById('quota-leave').textContent = state.quotas.leaveRemaining;
+
+      // Render Shop & Inventory
+      renderShopAndInventory();
+
+      // Render Social Lists
+      document.getElementById('golfer-relations-list').innerHTML = state.golfers.map(g => `
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${g.avatar}</span>
+            <div>
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                <span>${g.name}</span>
+                ${g.isRegular ? '<span class="px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 text-[10px]">⭐ นายประจำ</span>' : ''}
+              </div>
+              <div class="text-[10px] text-slate-400">${g.archetype} • นิสัย: ${g.personality} • ความสนิท: <span class="text-emerald-300 font-bold">${g.relation}</span></div>
+            </div>
+          </div>
+          <button onclick="openNpcDialogue('golfer','${g.id}')" class="btn-game px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">
+            คุย
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('npc-caddie-list').innerHTML = state.npcCaddies.map(c => `
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${c.avatar}</span>
+            <div>
+              <div class="text-xs font-bold text-white">${c.name} <span class="text-slate-400">#${String(c.num).padStart(3, '0')}</span></div>
+              <div class="text-[10px] text-slate-400">นิสัย: ${c.personality} • รายได้ ฿${c.earnings.toLocaleString()}</div>
+            </div>
+          </div>
+          <button onclick="openNpcDialogue('caddie','${c.id}')" class="btn-game px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">
+            ทักทาย
+          </button>
+      // Render Smartphone Messages (with interactive Voice Playback button on every message)
+      const hasUnread = state.messages.some(m => m.unread);
+      document.getElementById('phone-unread-dot').classList.toggle('hidden', !hasUnread);
+      document.getElementById('phone-messages-list').innerHTML = state.messages.map(m => `
+        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-3 space-y-1.5">
+          <div class="flex justify-between items-center text-[11px]">
+            <span class="font-bold text-emerald-300">${m.from}</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="playMessageVoicemail('${m.id}')" class="px-2 py-0.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[10px] text-sky-300 font-bold">🔊 ฟังเสียง</button>
+              <span class="text-slate-400">${m.time}</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-100 leading-relaxed">${m.text}</p>
+        </div>
+      `).join('');
+
+      // Render Skills & Leaderboard
+      document.getElementById('skill-lv-display').textContent = state.player.level;
+      const skillNames = {
+        green: '🎯 อ่านไลน์พัตต์',
+        yardage: '📏 ประเมินระยะ/ลม',
+        bag: '🏌️ ดูแลถุงกอล์ฟ',
+        comm: '💬 สื่อสารลูกค้า',
+        crisis: '⚡ แก้ปัญหาเฉพาะหน้า',
+        observe: '👁️ สังเกตสนาม'
+      };
+      document.getElementById('skills-grid').innerHTML = Object.keys(skillNames).map(k => `
+        <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+          <div class="flex justify-between text-[11px] font-bold">
+            <span>${skillNames[k]}</span>
+            <span class="text-emerald-300">${state.skills[k]}</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1">
+            <div class="h-full bg-emerald-400 rounded-full" style="width:${state.skills[k]}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const ranking = getSortedLeaderboard();
+      const playerRank = ranking.findIndex(r => r.isPlayer) + 1;
+      document.getElementById('hud-rank').textContent = playerRank;
+      document.getElementById('leaderboard-list').innerHTML = ranking.map((r, idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl ${r.isPlayer ? 'bg-emerald-500/20 border border-emerald-400' : 'bg-slate-900/90 border border-slate-800'}">
+          <div class="flex items-center gap-2">
+            <span class="w-6 text-center font-extrabold ${idx === 0 ? 'text-amber-300' : 'text-slate-400'}">#${idx + 1}</span>
+            <span class="font-bold text-white">${r.name}</span>
+            <span class="text-[10px] text-slate-400">(#${String(r.num).padStart(3, '0')})</span>
+          </div>
+          <span class="font-extrabold text-emerald-300">฿${r.earnings.toLocaleString()}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderQueueHistory() {
+      const box = document.getElementById('queue-history-list');
+      if (state.queue.history.length === 0) {
+        box.innerHTML = `<div class="text-center text-slate-400 py-6">ยังไม่มีประวัติการรับคิวหรือการ Pass</div>`;
+        return;
+      }
+      box.innerHTML = state.queue.history.map(h => `
+        <div class="bg-slate-800/90 p-2.5 rounded-xl border border-slate-700">
+          <div class="flex justify-between text-[11px]">
+            <span class="font-bold text-amber-300">${h.type}</span>
+            <span class="text-slate-400">วันที่ ${h.day} • ${h.time} น.</span>
+          </div>
+          <div class="text-slate-200 mt-0.5">${h.detail}</div>
+        </div>
+      `).join('');
+    }
+
+    function getSortedLeaderboard() {
+      const list = state.npcCaddies.map(c => ({
+        name: c.name,
+        num: c.num,
+        earnings: c.earnings,
+        isPlayer: false
+      }));
+      list.push({
+        name: `${state.player.name} (คุณ)`,
+        num: state.player.number || 0,
+        earnings: state.player.totalTips,
+        isPlayer: true
+      });
+      return list.sort((a, b) => b.earnings - a.earnings);
+    }
+
+    // -------------------- DAY 15 GRAND FINALE --------------------
+    function openFinaleScreen() {
+      showScreen('screen-finale');
+      const ranking = getSortedLeaderboard();
+      const playerRank = ranking.findIndex(r => r.isPlayer) + 1;
+      const isWinner = playerRank === 1;
+
+      if (isWinner) {
+        state.player.wallet += 30000;
+        SoundFX.play('coin');
+      }
+
+      document.getElementById('finale-headline').textContent = isWinner
+        ? '🏆 ยินดีด้วย! คุณคือแชมป์แคดดี้อันดับ 1!'
+        : `จบภารกิจ 15 วัน • คุณได้อันดับที่ #${playerRank}`;
+      document.getElementById('finale-subtext').textContent = isWinner
+        ? 'คุณเอาชีวิตรอดครบ 15 วันและทำรายได้ทิปสะสมสูงสุดในสนาม!'
+        : 'คุณเอาชีวิตรอดครบ 15 วันในฐานะแคดดี้มืออาชีพได้สำเร็จ!';
+
+      document.getElementById('finale-prize-box').classList.toggle('hidden', !isWinner);
+
+      const regCount = state.golfers.filter(g => g.isRegular).length;
+      const statsItems = [
+        ['💰 รายได้ทิปสะสม', `฿${state.player.totalTips.toLocaleString()}`],
+        ['💵 เงินคงเหลือสุทธิ', `฿${state.player.wallet.toLocaleString()}`],
+        ['💸 ค่าใช้จ่ายทั้งหมด', `฿${state.player.totalExpenses.toLocaleString()}`],
+        ['⭐ เลเวลสุดท้าย', `Lv.${state.player.level}`],
+        ['⛳ ออกรอบทั้งหมด', `${state.player.roundsCompleted} รอบ`],
+        ['🤝 นายประจำที่ได้', `${regCount} ท่าน`],
+        ['⏭ ใช้สิทธิ์ Pass', `${5 - state.quotas.passRemaining} / 5 ครั้ง`],
+        ['🏖️ ใช้วันลางาน', `${3 - state.quotas.leaveRemaining} / 3 วัน`]
+      ];
+      document.getElementById('finale-stats-grid').innerHTML = statsItems.map(([k, v]) => `
+        <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
+          <div class="text-[10px] text-slate-400">${k}</div>
+          <div class="text-sm font-extrabold text-white mt-0.5">${v}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('finale-leaderboard').innerHTML = ranking.map((r, idx) => `
+        <div class="flex items-center justify-between p-2 rounded-xl ${r.isPlayer ? 'bg-emerald-500/20 border border-emerald-400' : 'bg-slate-900/80'}">
+          <span><strong>#${idx + 1}</strong> ${r.name} (#${String(r.num).padStart(3, '0')})</span>
+          <span class="font-extrabold text-amber-300">฿${r.earnings.toLocaleString()}</span>
+        </div>
+      `).join('');
+    }
+
+    function formatTime(totalMins) {
+      const hh = Math.floor(totalMins / 60);
+      const mm = totalMins % 60;
+      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    // -------------------- INITIALIZE ON LOAD --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      checkExistingSave();
+      refreshAudioSettingsUI();
+      window.addEventListener('resize', () => {
+        if (!document.getElementById('screen-creator').classList.contains('hidden')) {
+          updateCreatorPreview();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
